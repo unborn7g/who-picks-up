@@ -10,7 +10,7 @@ svg.ph{width:1em;height:1em;fill:currentColor;flex:none}:root{--out:cubic-bezier
 #l1{--bg:#FFBECC;--ink:#4B0410;--red:#D50F1F;background:var(--bg);color:var(--ink);font-family:Bric,sans-serif;transition:background .7s var(--out),color .5s}
 #l1 .bar{padding:30px 48px;font-size:17px;font-weight:600}
 #l1 .brand{display:flex;gap:9px;align-items:center;font-weight:800;font-size:20px;font-stretch:88%}
-#l1 .stage{position:absolute;right:max(-60px,calc(50vw - 800px));bottom:-7%;height:min(112vh,1060px);aspect-ratio:1;transition:transform 1s var(--out);transform-origin:30% 100%}
+#l1 .stage{position:absolute;right:max(-60px,calc(50vw - 800px));bottom:-4.5%;height:min(112vh,1060px);aspect-ratio:1;transition:transform 1s var(--out);transform-origin:30% 100%}
 #l1 .stage img,#l1 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #l1 .stage .s{transition:opacity .6s}
 #l1 .copy{position:relative;z-index:2;margin-top:auto;padding:0 48px 104px;width:min(1000px,100%)}
@@ -26,7 +26,7 @@ svg.ph{width:1em;height:1em;fill:currentColor;flex:none}:root{--out:cubic-bezier
 #l1 .res{display:none}
 #l1.done{--bg:#D50F1F;color:#FFE3E8}#l1.done .ask{display:none}#l1.done .res{display:block}
 #l1.done .s{opacity:.55}
-#l1 .ans{color:#fff;font-size:clamp(56px,min(9vw,14.2vh),144px)}
+#l1 .ans{color:#fff;font-size:clamp(56px,min(9vw,14.2vh),144px);max-width:6.7em}
 #l1 .two{display:grid;grid-template-columns:max-content max-content;gap:6px 30px;align-items:baseline;margin:34px 0 26px}
 #l1 .two dt{font-size:18px;font-weight:600}#l1 .two dd{margin:0;font-size:clamp(32px,4.2vw,62px);font-weight:800;font-stretch:84%;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.08;color:#fff;white-space:nowrap}
 #l1 .two b{display:inline-block;background:#fff;color:var(--red);border-radius:.16em;padding:0 .09em;margin:0 .02em}
@@ -90,10 +90,10 @@ addEventListener('load',()=>FR.forEach((u,i)=>{if(i!==20)im[i].src=u}));
 let yaw=0,vy=0,ty=0,rot=0,vr=0,tr=0,dx=0,vx=0,tx=0,dy=0,vd=0,td=0,last=-1,drag=null,ringT=0,raf=0,t0=0;
 function paint(){const f=Math.max(0,Math.min(40,Math.round((yaw+36)/1.8)));if(f!==last&&im[f].ok){cx.clearRect(0,0,1000,1000);cx.drawImage(im[f],0,0,1000,1000);last=f}
  st.style.transform=`translate(${dx.toFixed(2)}%,${dy.toFixed(2)}%) rotate(${rot.toFixed(3)}deg)`;$('.s').style.transform=`translate(${(-yaw*.12).toFixed(2)}%,0)`}
-function step(t){const d=Math.min(.032,(t-t0)/1000||.016);t0=t;
+function step(t){const d=Math.max(.004,Math.min(.032,(t-t0)/1000||.016));t0=t;
  for(let k=0;k<2;k++){const h=d/2,sp=(x,v,g,K,C)=>v+(K*(g-x)-C*v)*h;
   if(!drag){vy=sp(yaw,vy,ty,70,7.5);yaw+=vy*h}yaw=Math.max(-36,Math.min(36,yaw));
-  vr=sp(rot,vr,tr,62,4.2);rot+=vr*h;if(!drag&&!L.classList.contains('done')&&rot<-4){rot=-4;vr*=-.3}vx=sp(dx,vx,tx,48,9);dx+=vx*h;vd=sp(dy,vd,td,48,8);dy+=vd*h}
+  vr=sp(rot,vr,tr,62,4.2);rot+=vr*h;if(!drag&&rot<base.r-4){rot=base.r-4;vr*=-.3}vx=sp(dx,vx,tx,48,9);dx+=vx*h;vd=sp(dy,vd,td,48,8);dy+=vd*h}
  let r=0;if(ringT>t){r=Math.sin(t*.075)*1.5;rot+=r}paint();rot-=r;
  raf=(drag||ringT>t||Math.abs(vy)+Math.abs(ty-yaw)*4+Math.abs(vr)+Math.abs(tr-rot)*4+Math.abs(vx)+Math.abs(vd)+Math.abs(tx-dx)+Math.abs(td-dy)>.12)?requestAnimationFrame(step):(paint(),0)}
 function wake(){if(calm){yaw=ty;rot=tr;dx=tx;dy=td;paint();return}if(!raf){t0=performance.now();raf=requestAnimationFrame(step)}}
@@ -111,7 +111,7 @@ const mark=(a,b)=>[...fmt(a)].map((c,i)=>c!==fmt(b)[i]?`<b>${c}</b>`:c).join('')
 function show(good,n){L.classList.toggle('ok',good);L.classList.add('done');$('.ans').textContent=good?'Yes, this is Delta’s own number.':'This isn’t Delta’s number.';
  $('.panel').innerHTML=good?`<p>On its official page</p><div class="n">${fmt(OK)}</div>`:`<p>You gave us</p><div class="n">${mark(n,OK)}</div><p>Its official page</p><div class="n">${mark(OK,n)}</div>`;
  $('.why').textContent=good?'It matches the number Delta Air Lines prints on its own help page.':'This is one digit away from Delta Air Lines’ real number. It’s an easy slip, and a stranger’s phone rings.';
- $('.copyb').textContent=good?'Copy the number':'Copy the right number';go(good?'ok':'bad');if(good)vr-=40;else{vr+=120;vy+=120}scrollTo(0,0);lens()}
+ $('.copyb').textContent=good?'Copy the number':'Copy the right number';go(good?'ok':'bad');if(good)vr+=30;else{vr+=120;vy+=120}scrollTo(0,0);lens()}
 let busy=0;function check(){if(busy)return;let n=$('#num').value.replace(/\D/g,'');if(n.length===10)n='1'+n;busy=1;$('.go').textContent='Ringing';ring(1250);setTimeout(()=>{busy=0;$('.go').textContent='Check it';show(n===OK,n.length===11?n:'18002211213')},1250)}
 const reset=()=>{L.classList.remove('done','ok');go('ask');lens()};
 $('form').addEventListener('submit',e=>{e.preventDefault();check()});$('.again').onclick=$('#rs').onclick=reset;
