@@ -14,7 +14,7 @@ export async function findGateway() {
   }
   return '';
 }
-const TITLE = 'Wrong or closed helpline numbers on ';
+const TITLE = 'Wrong phone numbers on ';
 
 async function call(method, path, body) {
   const r = await fetch(gateway + path, { method, headers: { accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'who-picks-up' }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(20000) });
