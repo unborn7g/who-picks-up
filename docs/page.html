@@ -202,10 +202,10 @@ footer{background:var(--wine);color:#FFEDEAd9;padding:52px 0 64px}footer p{max-w
 @media(max-width:800px){.sky{margin-bottom:14px}}
 
 /* the judges' test sits right under the first screen; the cord hangs down between its two columns */
-#judges .two{grid-template-columns:minmax(0,40fr) minmax(0,37fr);gap:56px 23%;align-items:start}#judges{padding:130px 0 120px}#why{background:var(--pink);padding:110px 0}#why .why4{margin-top:0}
+#judges .two{grid-template-columns:minmax(0,40fr) minmax(0,37fr);gap:56px 23%;align-items:start}#judges{padding:130px 0 120px}#ysp{background:var(--pink);padding:110px 0}#ysp .why4{margin-top:0}
 #l1 .bar .jb{display:inline-flex;align-items:center;height:44px;padding:0 20px;margin-left:30px;border-radius:15px;background:var(--ink);color:#FFEDEA;font-weight:700;font-size:17px;white-space:nowrap;transition:background .2s,transform .15s}#l1 .bar .jb:hover{background:#6B0A1B}#l1 .bar .jb:active{transform:scale(.97)}#l1.done .bar .jb{background:#fff;color:#A80816}#l1.done.ok .bar .jb{background:#04351D;color:#DDFBE8}#l1.done.no .bar .jb{background:var(--ink);color:#FFEDEA}
 @media(max-width:1060px){#l1 .bar nav{display:none}}
-@media(max-width:800px){#judges .two{grid-template-columns:minmax(0,1fr)}#judges,#why{padding:76px 0}#l1 .bar{flex-direction:column;align-items:flex-start;gap:14px}#l1 .bar .jb{margin-left:0}#tip{top:126px}#l1.done .bar .jb{display:none}}
+@media(max-width:800px){#judges .two{grid-template-columns:minmax(0,1fr)}#judges,#ysp{padding:76px 0}#l1 .bar{flex-direction:column;align-items:flex-start;gap:14px}#l1 .bar .jb{margin-left:0}#tip{top:126px}#l1.done .bar .jb{display:none}}
 </style>
 </head>
 <body>
@@ -254,7 +254,7 @@ footer{background:var(--wine);color:#FFEDEAd9;padding:52px 0 64px}footer p{max-w
     <p>Who Picks Up is an agent with one job: find out who really picks up, and get wrong numbers fixed. It lives on its own computer, and nobody has to ask.</p>
     <button class="btn" id="run" type="button">Run a shift now</button>
     <p class="small" id="nightmsg" role="status"></p></div>
-  <ol class="lg" id="lg">
+  <ol class="lg" id="shift">
     <li data-k="wake"><b>It wakes up</b><span>On its own computer at Fly.io</span></li>
     <li data-k="book"><b>It rereads the official pages</b><span>Is each number still printed there?</span></li>
     <li data-k="watch"><b>It checks the pages it watches</b><span>Has anything changed, or been fixed?</span></li>
@@ -291,7 +291,7 @@ footer{background:var(--wine);color:#FFEDEAd9;padding:52px 0 64px}footer p{max-w
   </div>
 </section>
 
-<section id="why" aria-labelledby="whyh">
+<section id="ysp" aria-labelledby="whyh">
   <div class="wrap why4">
     <h3 id="whyh">Why this has to live on a Sprite</h3>
     <dl>
@@ -1154,7 +1154,7 @@ function drawBook() {
   $('#rows').innerHTML = all.map(h => `<a href="${esc(h.source)}" rel="noreferrer" data-h="${esc(h.name)}"><span class="dot ${h.closed ? 'x' : h.proof?.ok ? 'ok' : ''}"></span><b>${esc(h.name)}</b><span class="n">${h.closed ? 'closed ' + esc(h.closed.when) : esc(h.first || mainNumber(h))}</span></a>`).join('');
   $('#nightmsg').textContent = book.night ? `Last shift, ${day(book.night.at)}: ${book.night.ok} of ${book.night.total} official pages confirmed.` : '';
 }
-const lg = $('#lg'), steps = () => [...lg.children].filter(x => !x.hidden); [...lg.children].forEach(l => l.append(document.createElement('i')));
+const lg = $('#shift'), steps = () => [...lg.children].filter(x => !x.hidden); [...lg.children].forEach(l => l.append(document.createElement('i')));
 const light = k => { for (const l of steps()) { l.classList.add('on'); if (l.dataset.k === k) break; } };
 const dark = () => { lg.classList.add('run'); steps().forEach(l => l.classList.remove('on')); };
 function sampleShift() { if (calm) return; clearTimeout(sampleShift.h); dark(); let i = 0; (function n() { const s = steps(); s[i].classList.add('on'); if (++i < s.length) sampleShift.h = setTimeout(n, 620); })(); }
@@ -1182,7 +1182,7 @@ const any = a => a[Math.floor(Math.random() * a.length)], here = p => STATIC ? p
 const us = v => /^1-\d{3}-\d{3}-\d{4}$/.test(v);
 const TESTS = [
   { t: 'Break one digit of a real number', d: 'A real company, one digit changed at random.', run: async set => {
-    const c = any(book.companies.filter(x => !x.madeup && x.numbers.some(us))), v = any(c.numbers.filter(us)), at = any([8, 10, 11, 12, 13]), was = v[at], now = any([...'0123456789'].filter(x => x !== was)), bad = v.slice(0, at) + now + v.slice(at + 1);
+    const c = any(book.companies.filter(x => !x.madeup && x.numbers.some(us))), v = any(c.numbers.filter(us)), at = any([8, 10, 11, 12, 13]), put = d => v.slice(0, at) + d + v.slice(at + 1), bad = put(any([...'0123456789'].filter(d => !book.companies.some(x => x.numbers.includes(put(d))))));
     set(`${c.name}: we changed ${v} to ${bad}.`); const r = await post('/api/number', { number: bad, company: c.name }), x = r.results[0];
     return [BAD.includes(x.verdict), `${bad} isn’t ${its(brief(c.name))}. Caught.`, r]; } },
   { t: 'Leave a real one alone', d: 'The same check must not cry wolf.', run: async set => {
@@ -1200,8 +1200,8 @@ $('#test').addEventListener('click', async () => {
     const el = li[i], p = el.querySelector('p'), t = performance.now(); el.className = 'on';
     const clock = setInterval(() => { el.querySelector('.t').textContent = `${((performance.now() - t) / 1000).toFixed(1)} s`; }, 100);
     try {
-      const [[ok, text, r]] = await Promise.all([x.run(s => { p.textContent = s; }), wait(2200)]);
-      el.className = ok ? 'ok' : 'no'; pass += ok; p.innerHTML = `${esc(text)}${r.id ? ` <a href="/r/${r.id}">Open the answer</a>` : ''}`;
+      const [[ok, text, r]] = await Promise.all([x.run(s => { p.innerHTML = txt(s); }), wait(2200)]);
+      el.className = ok ? 'ok' : 'no'; pass += ok; p.innerHTML = `${txt(text)}${r.id ? ` <a href="/r/${r.id}">Open the answer</a>` : ''}`;
       el.querySelector('.m').innerHTML = IC(ok ? 'M4.5 12.5l5 5 10-11' : 'M6 6l12 12M18 6L6 18').replace(/ style="[^"]*"/, '');
     } catch (e) { el.className = 'no'; p.textContent = e.message; }
     clearInterval(clock);
