@@ -80,7 +80,7 @@ export function checkCompany(key, company, index, { live } = {}) {
   if (owner) return { ...base, verdict: 'wrong', why: `This number belongs to ${owner.name}, not ${company.name}.` };
   if (!company) return { ...base, verdict: 'unknown', why: 'We haven’t seen who this number belongs to. Tell us which company it’s meant to be, and we’ll look on that company’s own site.' };
   const near = [...company.keys].map(k => ({ k, d: distance(key, k) })).filter(x => x.d === 1 && x.k.length >= 9)[0];
-  if (near) return { ...base, official: near.k, verdict: 'wrong', why: `This is one digit away from ${its(company.name)} real number. Some scammers buy numbers like that and wait for a slip of the finger.` };
+  if (near) return { ...base, official: near.k, verdict: 'wrong', why: `This is one digit away from ${its(company.name)} real number. It’s an easy slip, and a stranger’s phone rings.` };
   if (company.keys.size || live?.numbers?.length) return { ...base, verdict: 'notown', why: `${company.name} doesn’t print this number on ${live ? 'its own site, as far as we could read it' : 'its own contact page'}. Don’t call it until you’ve checked there yourself.` };
   return { ...base, verdict: 'notown0', why: company.none || `We couldn’t read a phone number on ${its(company.name)} own site, so nothing there backs this one up.` };
 }
