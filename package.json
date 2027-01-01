@@ -1,10 +1,10 @@
 {
   "name": "who-picks-up",
   "version": "1.0.0",
-  "description": "Finds wrong, closed and out-of-date helpline numbers on web pages, leaflets and ID cards, and shows the proof.",
+  "description": "Checks a phone number against the company's own page before you call it. Catches one number posing as many companies, and wrong crisis helplines on school pages.",
   "type": "module",
   "private": true,
   "license": "MIT",
   "engines": { "node": ">=22" },
-  "scripts": { "start": "node server.js", "test": "node --test "test/*.test.js"", "nightly": "node src/nightly.js" }
+  "scripts": { "start": "node server.js", "test": "node --test 'test/*.test.js'", "nightly": "node src/nightly.js" }
 }

@@ -78,7 +78,7 @@ $('#card').addEventListener('keydown', e => {
 
 /* ---------- what to check ---------- */
 const MODES = {
-  number: { label: 'A phone number', draw: () => `<div class="numrow"><label><span>The number</span><input id="num" type="tel" autocomplete="off" placeholder="1-800-555-0123"></label><label><span>Who is it meant to be?</span><input id="who" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" list="known" placeholder="A company, or its web address"></label><button class="btn" type="submit">Check this number</button></div><datalist id="known">${(book?.companies || []).filter(c => !c.madeup).map(c => `<option>${esc(c.name)}</option>`).join('')}</datalist>` },
+  number: { label: 'A phone number', draw: () => `<div class="numrow"><label><span>The number</span><input id="num" type="tel" autocomplete="off" placeholder="1-800-555-0123"></label><label><span>Who is it meant to be?</span><input id="who" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" list="known" placeholder="Delta, or delta.com"></label><button class="btn" type="submit">Check this number</button></div><datalist id="known">${(book?.companies || []).filter(c => !c.madeup).map(c => `<option>${esc(c.name)}</option>`).join('')}</datalist>` },
   page: { label: 'A page or file link', draw: () => `<div class="linkrow"><input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Link to the page or file" placeholder="school.edu/files/airline-support.pdf"><button class="btn" type="submit">Read this page</button></div>` },
   file: { label: 'A file or photo', draw: () => `<label class="drop" id="drop"><span>Drop a PDF, a screenshot or a photo of an ID card</span><span class="btn">Choose a file</span><input type="file" id="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.html,application/pdf,image/*"></label>` },
   text: { label: 'Some text', draw: () => `<div class="paste"><textarea id="text" aria-label="Text to check" placeholder="Paste the part with the number. Keep the company’s name in."></textarea><button class="btn" type="submit">Check this text</button></div>` },
@@ -141,8 +141,8 @@ const masked = s => [...s.replace(/[^\d•]/g, '').replace(/^1(?=[\d•]{10}$)/,
 function item(r) {
   const diff = r.official && r.official !== r.value && r.verdict !== 'closed';
   const [top, low] = diff ? pair(r.value, r.official) : [r.verdict === 'poses' ? masked(r.shown) : plain(r.value), ''];
-  return `<article class="item"><div><span class="tag ${r.verdict}">${TAG[r.verdict]}</span><h3>${esc(r.name || 'We don’t know whose number this is')}</h3><p class="whyline">${esc(r.why)}</p>
-    ${r.source ? `<p class="meta"><a href="${esc(r.source)}" rel="noreferrer">See its official page</a>${r.seen ? `, last confirmed ${day(r.seen)}` : ''}</p>` : ''}</div>
+  return `<article class="item"><div><span class="tag ${r.verdict}">${TAG[r.verdict]}</span><h3>${esc(r.name || (r.verdict === 'poses' ? `It can’t be all ${r.poses.length} of these` : 'We don’t know whose number this is'))}</h3><p class="whyline">${esc(r.why)}</p>
+    ${r.source ? `<p class="meta"><a href="${esc(STATIC ? r.source.replace(/^\/madeup\/(\w+)$/, 'https://github.com/unborn7g/who-picks-up/blob/main/demo/$1.html') : r.source)}" rel="noreferrer">See its official page</a>${r.seen ? `, last confirmed ${day(r.seen)}` : ''}</p>` : ''}</div>
     <div class="cmp"><div><p>${r.line ? 'On this page' : 'The number you gave us'}</p><div class="nums">${top}</div></div>${low ? `<div><p>On its official page</p><div class="nums">${low}</div></div>` : ''}
     ${r.poses?.length > 1 ? `<div><p>It has said it is</p><ul class="who">${r.poses.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
     ${r.line ? `<blockquote>${esc(r.line)}</blockquote>` : ''}</div>
