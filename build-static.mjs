@@ -37,4 +37,4 @@ const html = r('public/index.html', 'utf8')
   .replace(/<link rel="preload".*\n/, '').replace('<link rel="stylesheet" href="/style.css">', () => `<style>${css}</style>`)
   .replace('href="/icon.svg"', () => `href="data:image/svg+xml,${encodeURIComponent(r('public/icon.svg', 'utf8'))}"`).replace(/href="\/#/g, 'href="#').replace('href="/"', 'href="#main"')
   .replace('<script type="module" src="/app.js"></script>', () => `<script type="module">${safe(js + stat + '\n' + strip(r('public/app.js', 'utf8')))}</script>`);
-mkdirSync('dist', { recursive: true }); writeFileSync('dist/index.html', html); console.log(html.length);
+mkdirSync('docs', { recursive: true }); writeFileSync('docs/index.html', html); console.log(html.length);
