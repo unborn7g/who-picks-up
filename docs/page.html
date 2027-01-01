@@ -717,7 +717,7 @@ const FR=P0('r'),GL=P0('g'),GM=P0('m'),CD=P0('c'),JK=globalThis.WPU_JACK||'/phon
 const $=s=>document.querySelector(s),L=$('#l1'),st=$('.stage'),cv=$('#rd'),cx=cv.getContext('2d');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const im=FR.map((u,i)=>{const m=new Image();m.onload=()=>{m.ok=1;last=-1;wake()};if(i===20)m.src=u;return m});
-const rest=()=>{FR.forEach((u,i)=>{if(i!==20)im[i].src=u});if(!navigator.connection?.saveData)setTimeout(warm,1800)};document.readyState==='complete'?rest():addEventListener('load',rest);
+const rest=()=>{FR.forEach((u,i)=>{if(i!==20)im[i].src=u});if(!navigator.connection?.saveData)setTimeout(()=>warm(),1800)};document.readyState==='complete'?rest():addEventListener('load',rest);
 // yaw: how far the phone is turned. rot: how far it swings on its cord. dx, dy: where it hangs.
 let aim=0,lean=0,yaw=0,vy=0,ty=0,rot=0,vr=0,tr=0,dx=0,vx=0,tx=0,dy=0,vd=0,td=0,last=-1,drag=null,ringT=0,raf=0,t0=0;
 // ---- red phone, and the same phone in clear glass ----
