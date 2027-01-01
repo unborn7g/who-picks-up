@@ -225,26 +225,59 @@ function drawBook() {
   $('#bkn').textContent = `The ${all.length} official pages it rereads`;
   $('#rows').innerHTML = all.map(h => `<a href="${esc(h.source)}" rel="noreferrer" data-h="${esc(h.name)}"><span class="dot ${h.closed ? 'x' : h.proof?.ok ? 'ok' : ''}"></span><b>${esc(h.name)}</b><span class="n">${h.closed ? 'closed ' + esc(h.closed.when) : esc(h.first || mainNumber(h))}</span></a>`).join('');
   $('#nightmsg').textContent = book.night ? `Last shift, ${day(book.night.at)}: ${book.night.ok} of ${book.night.total} official pages confirmed.` : '';
+  drawBill(); if (STATIC && book.shift) $('#run').textContent = 'Play back its last shift';
 }
 const lg = $('#shift'), steps = () => [...lg.children].filter(x => !x.hidden); [...lg.children].forEach(l => l.append(document.createElement('i')));
 const light = k => { for (const l of steps()) { l.classList.add('on'); if (l.dataset.k === k) break; } };
 const dark = () => { lg.classList.add('run'); steps().forEach(l => l.classList.remove('on')); };
 function sampleShift() { if (calm) return; clearTimeout(sampleShift.h); dark(); let i = 0; (function n() { const s = steps(); s[i].classList.add('on'); if (++i < s.length) sampleShift.h = setTimeout(n, 620); })(); }
 new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); if (!$('#run').disabled) sampleShift(); } }, { threshold: .45 }).observe(lg);
+// The shift, line by line, like an itemised phone bill. Every line is something the agent wrote down while it worked.
+const clock = iso => new Date(iso).toISOString().slice(11, 19);
+function parse(line) {
+  let m;
+  if ((m = /^(seen {3}|NOT SEEN) (.*?)(?: – (.*))?$/.exec(line))) {
+    const h = [...book.helplines, ...book.companies].find(x => x.name === m[2]), ok = m[1][0] === 's';
+    return { k: 'book', who: m[2], ok, h, what: ok ? (h?.closed ? 'Closed, as the book says' : 'Still on its page') : /^not on page/.test(m[3] || '') ? 'Not on its page today' : 'Couldn’t read its page' };
+  }
+  if ((m = /^checked (.*) – (.*)$/.exec(line))) return { k: 'watch', who: m[1].split(' | ').reverse()[0], what: m[2] === 'nothing wrong' ? 'Nothing wrong' : 'Found ' + m[2], ok: m[2] === 'nothing wrong', bad: m[2] !== 'nothing wrong' };
+  if ((m = /^failed {2}(.*) – /.exec(line))) return { k: 'watch', who: m[1], what: 'Couldn’t read it' };
+  if ((m = /^issue {3}(\d+) (\w+) (https:\/\/github\.com\/\S+)$/.exec(line))) return { k: 'git', who: `GitHub report #${m[1]}`, url: m[3], ok: true, what: { opened: 'Opened, with the fix', updated: 'Still open', closed: 'Closed. The page is right' }[m[2]] || m[2] };
+  if ((m = /^box {5}(?:(.*) – )?(.*)$/.exec(line))) return { k: 'box', who: m[1] ? m[1][0].toUpperCase() + m[1].slice(1) : 'The print folder', what: m[2][0].toUpperCase() + m[2].slice(1), ok: /ready|nothing/.test(m[2]), bad: /to fix/.test(m[2]) };
+  return null;
+}
+const row = (at, x) => `<li${x.bad ? ' class="bad"' : ''}><time>${clock(at)}</time><span class="dot ${x.h?.closed ? 'x' : x.bad ? 'no' : x.ok ? 'ok' : ''}"></span><b>${x.url ? `<a href="${esc(x.url)}">${esc(x.who)}</a>` : esc(x.who)}</b><span>${esc(x.what)}</span></li>`;
+function billTop(start, done) {
+  $('#bill').hidden = false; $('#billh').textContent = done ? 'What it did on its last shift.' : 'What it’s doing now.'; $('#billt').textContent = `${day(start)}, times in UTC`;
+}
+function drawBill() {
+  const s = book.shift; if (!s) return;
+  const all = s.events.map(([at, l]) => [at, parse(l)]).filter(x => x[1]), secs = Math.max(1, Math.round((Date.parse(s.end) - Date.parse(s.start)) / 1000)), miss = s.total - s.ok;
+  billTop(s.start, true); $('#lines').innerHTML = all.map(x => row(...x)).join(''); $('#lines').scrollTop = 1e5;
+  $('#billf').textContent = `${s.ok} of ${s.total} official pages confirmed in ${secs < 90 ? count(secs, 'second', 'seconds') : count(Math.round(secs / 60), 'minute', 'minutes')}.${miss ? ` It couldn’t confirm ${miss}: some sites turn computers away, and it says so instead of guessing.` : ''}`;
+}
+const dotOf = x => { const el = [...document.querySelectorAll('[data-h]')].find(r => r.dataset.h === x.who); if (el) el.querySelector('.dot').className = 'dot ' + (x.h?.closed ? 'x' : x.ok ? 'ok' : ''); };
+const clearDots = () => document.querySelectorAll('#rows .dot').forEach(d => { d.className = 'dot'; });
+function addLine(at, x) { const o = $('#lines'); o.insertAdjacentHTML('beforeend', row(at, x)); o.scrollTop = o.scrollHeight; light(x.k); if (x.k === 'book') dotOf(x); }
+/** On the always-on copy there is no computer to wake, so the button plays back the last real shift, faster. */
+async function replay() {
+  const s = book.shift, b = $('#run'), all = s.events.map(([at, l]) => [at, parse(l)]).filter(x => x[1]), total = s.total; let n = 0;
+  if (calm) return;
+  clearTimeout(sampleShift.h); b.disabled = true; dark(); clearDots(); light('wake'); $('#lines').innerHTML = ''; $('#billf').textContent = ''; $('#nightmsg').textContent = `Playing back the shift of ${day(s.start)}.`;
+  for (const [at, x] of all) { await wait(x.k === 'book' ? 90 : 900); addLine(at, x); if (x.k === 'book') $('#nightmsg').textContent = `Reading official pages: ${++n} of ${total}.`; }
+  await wait(700); light('done'); b.disabled = false; drawBook();
+}
 $('#run').addEventListener('click', () => {
-  if (STATIC) { $('#nightmsg').textContent = STATIC.noNight; return sampleShift(); }
+  if (STATIC) { if (book.shift) return replay(); $('#nightmsg').textContent = STATIC.noNight; return sampleShift(); }
   clearTimeout(sampleShift.h); dark(); const b = $('#run'); b.disabled = true; let n = 0; light('wake');
-  document.querySelectorAll('.dot').forEach(d => { d.className = 'dot'; }); $('#nightmsg').textContent = 'Waking up.';
+  clearDots(); $('#nightmsg').textContent = 'Waking up.'; billTop(new Date(), false); $('#lines').innerHTML = ''; $('#billf').textContent = '';
   const s = new EventSource('/api/night'), total = pages().length;
   s.onmessage = async e => {
-    const l = JSON.parse(e.data);
-    if (l.startsWith('done')) { s.close(); b.disabled = false; light('done'); book = await api('/api/book').catch(() => book); drawBook(); const [, ok, all] = l.split(' '); if (+all) $('#nightmsg').textContent = `${ok} of ${all} official pages confirmed just now.`; return; }
-    if (/^(checked|failed)/.test(l)) { light('watch'); $('#nightmsg').textContent = 'Checking the pages it watches.'; return; }
-    if (l.startsWith('box')) { light('box'); $('#nightmsg').textContent = 'Reading the print folder.'; return; }
-    const m = /^(seen {3}|NOT SEEN) (.*?)(?: – .*)?$/.exec(l); if (!m) return;
-    light('book'); $('#nightmsg').textContent = `Reading official pages: ${++n} of ${total}.`;
-    const row = [...document.querySelectorAll('[data-h]')].find(x => x.dataset.h === m[2]), h = [...book.helplines, ...book.companies].find(x => x.name === m[2]);
-    if (row) row.querySelector('.dot').className = 'dot ' + (h.closed ? 'x' : m[1][0] === 's' ? 'ok' : '');
+    const [at, l] = JSON.parse(e.data);
+    if (l.startsWith('done')) { s.close(); b.disabled = false; light('done'); book = await api('/api/book').catch(() => book); drawBook(); const [, ok, all] = l.split(' '); if (+all) $('#nightmsg').textContent = `${ok} of ${all} official pages confirmed.`; return; }
+    const x = parse(l); if (!x) return;
+    addLine(at, x);
+    $('#nightmsg').textContent = { book: `Reading official pages: ${x.k === 'book' ? ++n : n} of ${total}.`, watch: 'Checking the pages it watches.', box: 'Reading the print folder.', git: 'Reporting on GitHub.' }[x.k];
   };
   s.onerror = () => { s.close(); b.disabled = false; $('#nightmsg').textContent = 'We lost the connection. Try again.'; };
 });

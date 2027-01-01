@@ -56,6 +56,9 @@ export async function checkBook(log = console.log) {
   return night;
 }
 
+// A page that a visitor put on the night shift is theirs, so its address never goes into the log.
+const PRIVATE = 'A page someone asked it to watch';
+
 export async function checkWatched(log = console.log) {
   for (const f of store.list('watch')) {
     const w = store.load('watch/' + f);
@@ -72,16 +75,30 @@ export async function checkWatched(log = console.log) {
       const fixed = before.filter(bad).filter(r => !results.some(x => key(x) === key(r)));
       w.last = { at, tally: tally(results), results };
       w.log = [...(w.log || []), { at, tally: w.last.tally, news: news.length, fixed: fixed.length }].slice(-60);
-      if (w.repo) w.issue = await syncIssue(w, results).catch(e => ({ ...w.issue, error: e.message }));
-      log(`checked ${w.url} – ${JSON.stringify(w.last.tally)}`);
-    } catch (e) { w.log = [...(w.log || []), { at, error: e.message }].slice(-60); log(`failed  ${w.url} – ${e.message}`); }
+      const n = results.filter(bad).length, name = w.repo ? title || new URL(w.url).pathname : PRIVATE;
+      log(`checked ${name} – ${n ? `${n} wrong number${n > 1 ? 's' : ''}` : 'nothing wrong'}`);
+      if (w.repo) {
+        const was = w.issue?.open;
+        w.issue = await syncIssue(w, results).catch(e => ({ ...w.issue, error: e.message }));
+        if (w.issue?.number && !w.issue.error && (w.issue.open || was)) log(`issue   ${w.issue.number} ${!w.issue.open ? 'closed' : was ? 'updated' : 'opened'} ${w.issue.url}`);
+      }
+    } catch (e) { w.log = [...(w.log || []), { at, error: e.message }].slice(-60); log(`failed  ${w.repo ? new URL(w.url).pathname : PRIVATE} – couldn’t read it`); }
     store.save('watch/' + f, w);
   }
 }
 
+/** One whole shift, with a line and a time for everything it does. The page shows this log as it was written. */
+export async function shift(say = console.log) {
+  const events = [], log = line => { events.push([new Date().toISOString(), line]); say(line); };
+  const start = new Date().toISOString(), n = await checkBook(log);
+  await checkWatched(log);
+  await checkBox(log).catch(() => log('box     couldn’t open the print folder'));
+  store.save('shift.json', { start, end: new Date().toISOString(), ok: n.ok, total: n.total, events });
+  log(`done ${n.ok} ${n.total}`);
+  return n;
+}
+
 if (process.argv[1]?.endsWith('nightly.js')) {
-  const n = await checkBook();
+  const n = await shift();
   console.log(`Book: ${n.ok} of ${n.total} official pages still show their number.`);
-  await checkWatched();
-  await checkBox(console.log).catch(e => console.log('box     ' + e.message));
 }

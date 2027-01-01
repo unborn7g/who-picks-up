@@ -8,9 +8,9 @@ import { tally } from './src/check.js';
 import { examine, checkNumber } from './src/examine.js';
 import { textToLines } from './src/html.js';
 import { canSearch, findSearch } from './src/search.js';
-import { checkBook, checkWatched } from './src/nightly.js';
+import { shift } from './src/nightly.js';
 import { connected, findGateway } from './src/github.js';
-import { checkBox, boxCounts } from './src/box.js';
+import { boxCounts } from './src/box.js';
 import { gateway } from './src/gateway.js';
 import { canHear } from './src/voice.js';
 import * as store from './src/store.js';
@@ -66,8 +66,8 @@ const night = { running: null, log: [], listeners: new Set() };
 function nightShift() {
   if (night.running) return;
   night.log = [];
-  const log = line => { night.log.push(line); for (const l of night.listeners) l(line); };
-  night.running = checkBook(log).then(async n => { await checkWatched(log); await checkBox(log).catch(e => log('box     ' + e.message)); log(`done ${n.ok} ${n.total}`); }).catch(e => log('done 0 0 ' + e.message)).finally(() => { night.running = null; });
+  const log = line => { const x = [new Date().toISOString(), line]; night.log.push(x); for (const l of night.listeners) l(x); };
+  night.running = shift(log).catch(e => log('done 0 0 ' + e.message)).finally(() => { night.running = null; });
 }
 
 const routes = {
@@ -111,10 +111,10 @@ const routes = {
     res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', 'x-accel-buffering': 'no' });
     const say = l => res.write(`data: ${JSON.stringify(l)}\n\n`);
     if (!night.running && !fresh) nightShift();
-    else if (!night.running && !night.log.length) { const n = store.load('night.json', {}); const b = store.book(); night.log = [...b.helplines, ...b.companies.filter(c => c.numbers.length && !c.madeup)].map(h => `${h.proof?.ok ? 'seen   ' : 'NOT SEEN'} ${h.name}`).concat(`done ${n.ok} ${n.total}`); }
+    else if (!night.running && !night.log.length) { const s = store.load('shift.json', null); night.log = s ? [...s.events, [s.end, `done ${s.ok} ${s.total}`]] : [[last, 'done 0 0']]; }
     night.log.forEach(say);
     if (!night.running) return res.end();
-    const l = x => { say(x); if (x.startsWith('done')) { night.listeners.delete(l); res.end(); } };
+    const l = x => { say(x); if (x[1].startsWith('done')) { night.listeners.delete(l); res.end(); } };
     night.listeners.add(l); req.on('close', () => night.listeners.delete(l));
   },
 };

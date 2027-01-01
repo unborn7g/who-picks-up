@@ -61,7 +61,7 @@ No AI guesses a phone number. Plain rules decide, and every rule has a test (`np
 
 ## The night shift
 
-On each shift the Sprite wakes, opens the 58 official pages behind the numbers in its book, and confirms each number is still printed there (`src/nightly.js`). It never changes the book by itself. For a page it watches, it opens a GitHub issue with the exact fix and closes it once the page is right (`src/github.js`). Then it goes back to sleep.
+On each shift the Sprite wakes, opens the 58 official pages behind the numbers in its book, and confirms each number is still printed there (`src/nightly.js`). It never changes the book by itself. For a page it watches, it opens a GitHub issue with the exact fix and closes it once the page is right (`src/github.js`). Then it goes back to sleep. Everything it does gets a line and a time, and the page shows that log as it was written. A page that a visitor asks it to watch stays private: its address never goes into the log.
 
 ## Why a Sprite picks up
 
