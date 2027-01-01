@@ -228,7 +228,7 @@ function board(){if(!G)return;const r=sb.getBoundingClientRect();if(r.top>innerH
  const key=[rot,dx,dy,yaw].map(v=>v.toFixed(1)).join();if(key!==bkey2){bkey2=key;bdirty=1}if(!bdirty)return;bdirty=0;
  bx.setTransform(bpr,0,0,bpr,0,0);bx.clearRect(0,0,G.W,G.H+G.up);bx.translate(0,G.up);bx.lineCap=bx.lineJoin='round';G.p=[];
  if(jk.ok){G.J.forEach((j,i)=>{const k=G.js*1.32;bx.globalAlpha=hot>=0&&hot!==i?.45:1;bx.drawImage(jk,j[0]-k/2,j[1]-k/2,k,k)});bx.globalAlpha=1;const k=G.ss*1.32;bx.drawImage(jk,G.S[0]-k/2,G.S[1]-k/2,k,k)}
- NM.forEach((_,i)=>i!==hot&&cable(i,grow));if(hot>=0)cable(hot,grow);if(!G.m)coil();else{const q=[[G.W-26,-14],[G.W-26,360],[G.S[0],330],G.S],l=[];for(let t=0;t<=40;t++)l.push(bz(q,t/40));line(l,G.w*1.7,'#7D0712');line(l,G.w*1.25,'#E8212B',-1,-1);bx.globalAlpha=.55;line(l,2,'#FFC4CB',-3,-3);bx.globalAlpha=1}}
+ NM.forEach((_,i)=>i!==hot&&cable(i,grow));if(hot>=0)cable(hot,grow);if(!G.m)coil();else{const q=[[G.W-26,-14],[G.W-26,480],[G.S[0]+6,392],G.S],l=[];for(let t=0;t<=40;t++)l.push(bz(q,t/40));line(l,G.w*1.7,'#7D0712');line(l,G.w*1.25,'#E8212B',-1,-1);bx.globalAlpha=.55;line(l,2,'#FFC4CB',-3,-3);bx.globalAlpha=1}}
 let lT=0,bkey2='';function light(){if(calm)return;lT=performance.now();co.forEach(b=>b.on=0);bdirty=1;wake()}
 const heat=i=>{if(i===hot)return;hot=i;sb.classList.toggle('dim',i>=0);co.forEach((b,k)=>b.classList.toggle('hot',k===i));say.textContent=i<0?'picks up for all twelve':`says it’s ${NM[i]}`;bdirty=1;wake()};
 co.forEach((b,i)=>{const on=()=>{heat(i);if(!calm){G.c[i].vx+=(i%2?1:-1)*240;wake()}};b.onpointerenter=b.onfocus=b.onclick=on;b.onblur=()=>heat(-1)});src.onclick=()=>{heat(-1);light()};
