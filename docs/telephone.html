@@ -37,10 +37,10 @@ svg.ph{width:1em;height:1em;fill:currentColor;flex:none}:root{--out:cubic-bezier
 @keyframes up{from{opacity:0;transform:translateY(26px)}}
 @media(max-width:800px){
  #l1 .bar{padding:20px 22px}#l1 .bar nav{display:none}
- #l1 .stage{height:auto;width:128vw;right:-44vw;bottom:auto;top:-5vw}
- #l1 .copy{padding:0 20px 92px;margin-top:82vw}#l1 h1{font-size:21vw}#l1 .lead{font-size:18px;margin:18px 0 20px}
+ #l1 .stage{height:auto;width:110vw;right:-31vw;bottom:auto;top:-6vw}#l1 .stage canvas{-webkit-mask:linear-gradient(#000 84%,#0000 97%);mask:linear-gradient(#000 84%,#0000 97%)}
+ #l1 .copy{padding:0 20px 92px;margin-top:67vw}#l1 h1{font-size:21vw}#l1 .lead{font-size:18px;margin:18px 0 20px}
  #l1 form{flex-direction:column;border-radius:24px}#l1 label+label{border-left:0;border-top:1px solid #4b041022}#l1 input{font-size:23px}
- #l1.done .copy{margin-top:70vw}#l1 .ans{font-size:17vw}
+ #l1.done .copy{margin-top:60vw}#l1 .ans{font-size:17vw}
  #l1 .two{grid-template-columns:1fr;gap:0;margin:22px 0 18px}#l1 .two dd{font-size:11.4vw;margin-bottom:10px}#l1 .two dt{font-size:16px}#l1 .why{font-size:18px}
  #l1 .acts{flex-direction:column}
 }
@@ -104,7 +104,7 @@ const up=()=>{if(!drag)return;const g=drag;drag=null;tr=base.r;vy=Math.max(-240,
 st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
 st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ring(900);vy=150}if(e.key==='ArrowLeft')ty=Math.max(-36,ty-9),wake();if(e.key==='ArrowRight')ty=Math.min(36,ty+9),wake()});
 if(!calm&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{if(drag)return;ty=base.y+(e.clientX/innerWidth-.6)*16;wake()});
-const small=()=>innerWidth<=800,pose={ask:()=>({y:0,r:0,x:0,d:0}),bad:()=>small()?{y:30,r:15,x:7,d:-15}:{y:30,r:13,x:9,d:5},ok:()=>small()?{y:-30,r:-4,x:0,d:-15}:{y:-30,r:-4,x:9,d:1}};
+const small=()=>innerWidth<=800,pose={ask:()=>({y:0,r:0,x:0,d:0}),bad:()=>small()?{y:30,r:13,x:4,d:-10}:{y:30,r:13,x:9,d:5},ok:()=>small()?{y:-30,r:-3,x:5,d:-9}:{y:-30,r:-4,x:9,d:1}};
 let base=pose.ask();const go=p=>{base=pose[p]();ty=base.y;tr=base.r;tx=base.x;td=base.d;wake()};
 const fmt=d=>d.replace(/^(1)(\d{3})(\d{3})(\d{4})$/,'$1-$2-$3-$4'),OK='18002211212';
 const mark=(a,b)=>[...fmt(a)].map((c,i)=>c!==fmt(b)[i]?`<b>${c}</b>`:c).join('');
@@ -122,6 +122,6 @@ function lens(){if(!/Chrome\//.test(navigator.userAgent)||small())return;const e
  const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);if(!w)return;const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),D=g.createImageData(w,h),R=Math.min(34,h/2),B=30;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const qx=Math.abs(x+.5-w/2)-w/2+R,qy=Math.abs(y+.5-h/2)-h/2+R,ax=Math.max(qx,0),ay=Math.max(qy,0),l=Math.hypot(ax,ay),d=R-l-Math.min(Math.max(qx,qy),0);let nx=0,ny=0;if(qx>0||qy>0){nx=l?ax/l:0;ny=l?ay/l:0}else if(qx>qy)nx=1;else ny=1;const f=d<B?Math.pow(1-d/B,2.2):0,i=(y*w+x)*4;D.data[i]=128-Math.sign(x-w/2)*nx*f*127;D.data[i+1]=128-Math.sign(y-h/2)*ny*f*127;D.data[i+2]=128;D.data[i+3]=255}
  g.putImageData(D,0,0);const m=$('#lgm');m.setAttribute('href',c.toDataURL());m.setAttribute('width',w);m.setAttribute('height',h);el.classList.add('lens')}
-addEventListener('resize',()=>{clearTimeout(lens.h);lens.h=setTimeout(lens,150)});document.fonts.ready.then(lens);
+addEventListener('resize',()=>{go(L.classList.contains('ok')?'ok':L.classList.contains('done')?'bad':'ask');clearTimeout(lens.h);lens.h=setTimeout(lens,150)});document.fonts.ready.then(lens);
 paint();
 </script></body></html>
