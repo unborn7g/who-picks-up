@@ -23,7 +23,7 @@ svg.ph{width:1em;height:1em;fill:currentColor;flex:none}:root{--out:cubic-bezier
 #l1 .stage img,#l1 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #l1 .stage .s{transition:opacity .6s}
 #l1 .copy{position:relative;z-index:2;margin-top:auto;padding:0 48px 104px;width:min(1000px,100%)}
-#l1 h1,#l1 .ans{font-weight:800;font-stretch:78%;font-size:clamp(68px,11.4vw,178px);line-height:.86;letter-spacing:-.012em}
+#l1 h1,#l1 .ans{font-weight:800;font-stretch:78%;font-size:clamp(68px,min(11.4vw,20.5vh),178px);line-height:.86;letter-spacing:-.012em}
 #l1 .lead{font-size:20px;line-height:1.4;max-width:30em;margin:30px 0 28px;font-weight:500}
 #l1 form{display:flex;background:#fff;border-radius:26px;padding:9px;width:min(780px,100%);box-shadow:0 2px 0 #4b041014,0 24px 50px -18px #8b0a2a66;transition:box-shadow .3s}
 #l1 form:focus-within{box-shadow:0 0 0 3px var(--red),0 24px 50px -18px #8b0a2a66}
@@ -208,6 +208,8 @@ footer{background:var(--wine);color:#FFEDEAd9;padding:52px 0 64px}footer p{max-w
 #l1 .bar .jb{display:inline-flex;align-items:center;height:44px;padding:0 20px;margin-left:30px;border-radius:15px;background:var(--ink);color:#FFEDEA;font-weight:700;font-size:17px;white-space:nowrap;transition:background .2s,transform .15s}#l1 .bar .jb:hover{background:#6B0A1B}#l1 .bar .jb:active{transform:scale(.97)}#l1.done .bar .jb{background:#fff;color:#A80816}#l1.done.ok .bar .jb{background:#04351D;color:#DDFBE8}#l1.done.no .bar .jb{background:var(--ink);color:#FFEDEA}
 @media(max-width:1060px){#l1 .bar nav{display:none}}
 @media(max-width:800px){#judges .two{grid-template-columns:minmax(0,1fr)}#judges,#ysp{padding:76px 0}#l1 .bar{flex-direction:column;align-items:flex-start;gap:14px}#l1 .bar .jb{margin-left:0}#tip{top:126px}#l1.done .bar .jb{display:none}}
+
+@media(min-width:801px) and (max-width:1439px){#judges .tests li{grid-template-columns:32px 1fr auto;gap:4px 12px}#judges .tests b{font-size:20px}#judges .tests p{font-size:16px}#judges .tests .t{font-size:15px;line-height:24px}}
 </style>
 </head>
 <body>
@@ -836,8 +838,8 @@ const NM=['United','Delta','Southwest','British Airways','Frontier','Breeze','Co
 const co=NM.map((n,i)=>{const b=document.createElement('button');b.type='button';b.className='co';b.innerHTML=`<span>${n}</span><small></small>`;b.setAttribute('aria-pressed','false');sb.append(b);return b});
 let seen=calm?1:0,G=null,hot=-1,bdirty=1,grow=calm?1:0,gT=0,lT=0,bpr=1,src=$('#src');const sway=NM.map(()=>({x:0,y:0,vx:0,vy:0})),glow=NM.map(()=>0),gv=NM.map(()=>0),pulse=NM.map(()=>0);let near_=-1;
 // the judges' test keeps both its columns clear of the cord, wherever the phone hangs at this window size
-function clear_(){const t=$('#judges .two'),q=t.style;if(small()){q.cssText='';return}const W=sb.offsetWidth,x=Math.min(W*.66,st.offsetLeft+SW()*.297+46),r=SW()*.0378,b=t.parentElement,l=b.offsetLeft+parseFloat(getComputedStyle(b).paddingLeft);
- if(x<460){q.marginLeft=Math.max(0,x+64-l)+'px';q.gridTemplateColumns='minmax(0,1fr)';q.columnGap=''}else{const c=x-2*r-96-l;q.marginLeft='';q.gridTemplateColumns=c+'px minmax(0,1fr)';q.columnGap=x+64-l-c+'px'}}
+function clear_(){const t=$('#judges .two'),q=t.style;if(small()){q.cssText='';return}const W=sb.offsetWidth,x=Math.min(W*.66,st.offsetLeft+SW()*.297+46),r=SW()*.0378,l=t.offsetLeft+parseFloat(getComputedStyle(t).paddingLeft);
+ if(x<460){q.paddingLeft=Math.max(22,x+64)+'px';q.gridTemplateColumns='minmax(0,1fr)';q.columnGap=''}else{const c=x-2*r-96-l;q.paddingLeft='';q.gridTemplateColumns=c+'px minmax(0,1fr)';q.columnGap=x+64-l-c+'px'}}
 function lay(){clear_();const W=sb.offsetWidth,T=sb.offsetTop,H=sb.offsetHeight,m=small(),L0=L.offsetTop+L.offsetHeight,rs=$('#result'),far=rs&&!rs.hidden,up=m?0:far?$('#judges').offsetHeight+30:T-L0+240;bpr=Math.min(devicePixelRatio||1,2);cb.style.top=T-up+'px';cb.style.width=W+'px';cb.style.height=H+up+'px';cb.width=W*bpr;cb.height=(H+up)*bpr;
  const rest=st.offsetLeft+SW()*.297,S=m?[64,440]:[Math.min(W*.66,rest+46),270],J=NM.map((_,i)=>m?[178,540+i*52]:[W*((i%2?.144:.065)+.158*(i>>1)),i%2?826:622]);
  G={W,H,up,m,S,J,w:m?8:13,js:m?40:92,ss:m?84:150};
