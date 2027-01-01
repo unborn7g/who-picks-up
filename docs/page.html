@@ -199,6 +199,7 @@ footer{background:var(--wine);color:#FFEDEAd9;padding:52px 0 64px}footer p{max-w
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .nb{white-space:nowrap}.btn{white-space:nowrap;flex:none}#l1.done .ans{margin-bottom:.1em}.result{position:relative;z-index:5;margin-top:-18px}
+@media(max-width:800px){.sky{margin-bottom:14px}}
 </style>
 </head>
 <body>
@@ -844,7 +845,7 @@ function board(){if(!G)return;const r=sb.getBoundingClientRect();if(r.top>innerH
  const key=[rot,dx,dy,yaw].map(v=>v.toFixed(1)).join();if(key!==bkey2){bkey2=key;bdirty=1}if(!bdirty)return;bdirty=0;
  bx.setTransform(bpr,0,0,bpr,0,0);bx.clearRect(0,0,G.W,G.H+G.up);bx.translate(0,G.up);bx.lineCap=bx.lineJoin='round';G.p=[];
  if(jk.ok){G.J.forEach((j,i)=>{const k=G.js*1.32;bx.drawImage(jk,j[0]-k/2,j[1]-k/2,k,k)});bx.globalAlpha=1;const k=G.ss*1.32;bx.drawImage(jk,G.S[0]-k/2,G.S[1]-k/2,k,k)}
- [...NM.keys()].sort((a,b)=>glow[a]-glow[b]).forEach(i=>cable(i,grow));if(!G.m)coil();else{const q=[[G.W-26,-14],[G.W-26,480],[G.S[0]+6,392],G.S],l=[];for(let t=0;t<=40;t++)l.push(bz(q,t/40));line(l,G.w*1.7,'#7D0712');line(l,G.w*1.25,'#E8212B',-1,-1);bx.globalAlpha=.55;line(l,2,'#FFC4CB',-3,-3);bx.globalAlpha=1}}
+ [...NM.keys()].sort((a,b)=>glow[a]-glow[b]).forEach(i=>cable(i,grow));if(!G.m)coil();else{const y=G.S[1],q=[[G.W-26,y-140],[G.W-26,y-38],[G.S[0]+120,y-50],G.S],l=[[G.W-26,-14]];for(let t=0;t<=40;t++)l.push(bz(q,t/40));line(l,G.w*1.7,'#7D0712');line(l,G.w*1.25,'#E8212B',-1,-1);bx.globalAlpha=.55;line(l,2,'#FFC4CB',-3,-3);bx.globalAlpha=1}}
 let bkey2='';
 /** Keep one company's wire lit, or none. */
 function pick(i){hot=i===hot?-1:i;sb.classList.toggle('dim',hot>=0);co.forEach((b,k)=>{b.classList.toggle('hot',k===hot);b.setAttribute('aria-pressed',k===hot)});lT||=performance.now();bdirty=1;wake();pick.then?.(hot,co)}
