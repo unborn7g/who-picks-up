@@ -13,7 +13,7 @@
 
 You can also hand it a number yourself. It looks for it on the company's own page, and remembers every company that number has said it was. Crisis helplines on school pages and ID cards go through the same check.
 
-**[Open the live page](https://unborn7g.github.io/who-picks-up/)** and press **60-second test**. _The video is being added today._
+**[Open the live page](https://unborn7g.github.io/who-picks-up/)** and press **60-second test**.
 
 Built during Fly.io Hack-mas, December 2026.
 
@@ -23,9 +23,9 @@ Open the page and press **60-second test** at the top. No sign-up. The agent tes
 
 | It does this | So you can see that |
 | --- | --- |
-| Takes a real company's number and breaks one digit at random | it catches a slip it has never seen before. Press again for a different one. |
+| Takes a real company's number and breaks one digit at random | it catches a slip it has never seen before |
 | Checks a real number that nobody touched | it doesn't cry wolf |
-| Reads our made-up copy of a planted file, its digits in a fancy font so that filters miss them | that number had already said it was two other companies |
+| Reads a made-up copy of a planted file | that number had already said it was two other companies |
 | Reads a made-up school's help page | it finds the three planted mistakes and leaves the good numbers alone |
 
 Then try your own number at the top.

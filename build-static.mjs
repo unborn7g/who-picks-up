@@ -2,7 +2,6 @@
 import { readFileSync as r, writeFileSync, mkdirSync } from 'node:fs';
 import { book } from './src/store.js';
 const strip = s => s.replace(/^import .*$/gm, '').replace(/^export /gm, '');
-const live = process.env.LIVE_URL || '';
 const wrap = (f, names) => `const { ${names} } = (() => {\n${strip(r(f, 'utf8'))}\nreturn { ${names} };\n})();`;
 const js = [wrap('src/phone.js', 'findNumbers, normal, distance, tidy'), wrap('src/check.js', 'prepare, checkLines, checkCompany, mask, tally'), wrap('src/html.js', 'htmlToLines, textToLines')].join('\n');
 const stat = `
@@ -11,7 +10,6 @@ const sha = async k => [...new Uint8Array(await crypto.subtle.digest('SHA-256', 
 const seenAs = async keys => (await Promise.all(keys.map(async key => { const h = await sha(key), s = SEEN.find(x => x.hash === h); return s && { key, companies: s.companies, files: s.files }; }))).filter(Boolean);
 const nice = k => k.length === 10 && !/^0|^1[38]00/.test(k) ? '1-' + k.slice(0, 3) + '-' + k.slice(3, 6) + '-' + k.slice(6) : k;
 globalThis.WPU_STATIC = { cases: ${r('public/cases.json', 'utf8')}, book: ${JSON.stringify(book())},
-  noNight: ${JSON.stringify(live ? 'The night shift runs on the live one: ' + live.replace('https://', '') : 'The night shift runs on the live checker.')},
   async answer(path, opts) {
     if (path === '/api/book') return this.book;
     const { url } = typeof opts?.body === 'string' ? JSON.parse(opts.body) : {};
@@ -28,7 +26,7 @@ globalThis.WPU_STATIC = { cases: ${r('public/cases.json', 'utf8')}, book: ${JSON
       const index = prepare({ ...this.book, posing: await seenAs([key]) }), v = checkCompany(key, c ? index.byId.get(c.id) : null, index), shown = nice(key);
       return wrap([{ ...v, value: key, shown: v.verdict === 'poses' ? mask(shown) : shown, times: 1, line: null }], { kind: 'Number', title: v.verdict === 'poses' ? mask(shown) : shown, note: t.trim() && !c ? 'This copy only knows the companies in its book.' : null });
     }
-    throw new Error(${JSON.stringify(live ? 'This copy stays up all the time, but it can’t open links or files. Use the live one for that: ' + live.replace('https://', '') : 'This preview can’t open links or files yet. Try a number, some text, or the made-up school page below.')});
+    throw new Error('This copy can’t do that. Try a number or some text.');
   } };`;
 // PAGES=1 keeps the pictures beside the page (GitHub Pages); otherwise everything goes into one file.
 import { readdirSync, cpSync } from 'node:fs';

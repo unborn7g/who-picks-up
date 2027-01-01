@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Who Picks Up: who really answers that number?</title>
 <meta name="description" content="An agent on the night shift. It rereads companies’ official pages, catches wrong phone numbers and reports them. Check one yourself before you call it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Who Picks Up: who really answers that number?">
+<meta property="og:description" content="One number said it was twelve companies. Check a phone number before you call it.">
+<meta property="og:image" content="https://unborn7g.github.io/who-picks-up/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red telephone beside the words: Who really picks up?">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFBECC">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,7 +24,7 @@
 <main id="main">
 <section class="look" id="l1" aria-label="Check a phone number">
   <header class="bar"><a class="brand" href="/"><svg class="ph" aria-hidden="true"><use href="#p"/></svg>Who Picks Up</a>
-    <nav aria-label="Sections"><a href="#nt">The night shift</a><a href="#helplines">School helplines</a><a href="#happened">Wrong calls</a></nav><a class="jb" id="jb" href="#test60">60-second test</a></header>
+    <nav aria-label="Sections"><a href="#nt">The night shift</a><a href="#helplines">School helplines</a><a href="#happened">Wrong calls</a><a href="https://github.com/unborn7g/who-picks-up">GitHub</a></nav><a class="jb" id="jb" href="#test60">60-second test</a></header>
   <div class="stage" role="button" tabindex="0" aria-label="A red telephone. Press to make it ring, or use the arrow keys to turn it."><img class="s" src="/phone/shadow.webp" alt="" draggable="false"><div class="wv"><i></i><i></i><i></i></div><canvas id="gc" width="1000" height="1000"></canvas><canvas id="rd" width="1000" height="1000"></canvas></div>
   <p id="tip">Tap the phone, or drag to turn it</p>
   <div class="copy">
@@ -39,7 +46,7 @@
 <section id="test60" aria-labelledby="jh">
   <div class="wrap two">
     <div><h2 id="jh">Don’t trust it.<br>Test it in<br>60 seconds.</h2>
-      <p class="body">The agent takes a real company’s number, breaks one digit at random and checks itself. Then it reads a planted file and a school’s help page. Press it twice and you’ll get a different number.</p>
+      <p class="body">The agent takes a real company’s number, breaks one digit at random and checks itself. Then it reads a planted file and a school’s help page.</p>
       <button class="btn" id="test" type="button">Start the 60-second test</button><p class="small" id="testmsg" role="status"></p></div>
     <ol class="tests" id="tests"></ol>
   </div>
@@ -69,7 +76,7 @@
     <ol id="lines" tabindex="0" aria-label="Everything it did, in order"></ol>
     <p class="bf" id="billf"></p>
   </div>
-  <details class="bk"><summary><span id="bkn">The official pages it rereads</span></summary><div id="rows" class="rows"></div><p class="small">A filled dot means the last shift saw the number on its official page. Not in the book? Paste the company’s web address and we read its own site on the spot.</p></details>
+  <details class="bk"><summary><span id="bkn">The official pages it rereads</span></summary><div id="rows" class="rows"></div><p class="small">A filled dot means the last shift saw the number on its official page.<span id="other"> Not in the book? Paste the company’s web address and we read its own site on the spot.</span></p></details>
 </section>
 
 <section id="helplines" aria-labelledby="hlh">
@@ -91,26 +98,24 @@
     </div>
     <ol id="cases"></ol>
     <div class="tens">
-      <div><p class="big">6 of 10</p><p>We searched for the customer service number of ten big companies on 1 January 2027, with the same words each time. For six of them, a fake support file on somebody else’s website was in the first results.</p></div>
-      <div><p class="big">4 of 10</p><p>We read ten university help pages the same day, in the order a search gave them. Four had a helpline that was wrong or closed. Ten is a small test both times. It shows the problem is real, not how common it is.</p></div>
+      <div><p class="big">6 of 10</p><p>We searched for the customer service numbers of ten big companies on 1 January 2027. For six of them, a fake support file on somebody else’s website was in the first results.</p></div>
+      <div><p class="big">4 of 10</p><p>We read ten university help pages the same day. Four had a helpline that was wrong or closed.</p></div>
     </div>
-    <p class="law">More crisis numbers are being printed, too. Since 1 July 2026, public schools in California that issue ID cards to grades 7 to 12 have to print one on each new card. By June 2026, 25 US states required colleges to do the same. <span class="srcs"><a href="https://www.cde.ca.gov/ls/mh/ab727letter.asp">California Department of Education</a><a href="https://www.datocms-assets.com/12810/1783949766-afsp-colleges-universities-issue-brief_june-2026.pdf">American Foundation for Suicide Prevention</a></span></p>
   </div>
 </section>
 
 <section id="ysp" aria-labelledby="whyh">
   <div class="wrap why4">
     <h3 id="whyh">Why this has to live on a Sprite</h3>
-    <dl>
+    <dl class="three">
       <div><dt>It remembers</dt><dd>Each page it reads adds to what it knows about a number. That memory, on its own disk, is how one number gets caught being twelve companies.</dd></div>
       <div><dt>It opens strangers’ files</dt><dd>Planted PDFs are read inside a computer that holds nothing else and can be rolled back.</dd></div>
       <div><dt>It sleeps</dt><dd>It works for a few minutes a shift, and wakes when someone checks a number.</dd></div>
-      <div><dt>It acts</dt><dd>Through the GitHub connector it opens an issue with the exact fix for a page it watches, and closes it once the page is right.</dd></div>
     </dl>
     <h3 id="parts">Who does what</h3>
     <dl>
       <div><dt>Fly.io Sprite</dt><dd>Its own computer. It sleeps there between shifts, and everything it has learned is still there when it wakes.</dd></div>
-      <div><dt>GitHub</dt><dd>Where it reports. Each wrong number on a page it watches gets an issue with the right one in it.</dd></div>
+      <div><dt>GitHub</dt><dd>Where it reports. When a page it watches has a wrong number, it opens an issue with the right one, and closes it once the page is fixed.</dd></div>
       <div><dt>Box</dt><dd>Where files come in. Drop an ID card or a poster in one folder before it’s printed. It checks every number and leaves a note beside the file.</dd></div>
       <div><dt>Deepgram</dt><dd>Its ears. It turns a voicemail into text, so the number you were told to call gets checked like any other.</dd></div>
     </dl>
@@ -122,6 +127,7 @@
   <div class="wrap">
     <p class="now"><b>Need to talk to someone now?</b> US and Canada: call or text 988. UK and Ireland: call Samaritans on 116 123. Australia: call 13 11 14. Anywhere else: <a href="https://findahelpline.com">findahelpline.com</a>.</p>
     <p>Who Picks Up never calls or texts a number. It compares what’s printed with what the company or helpline prints itself. “Not on its own page” doesn’t prove a number is a scam, so check on the company’s site or app before you call.</p>
+    <p class="code"><a href="https://github.com/unborn7g/who-picks-up">See the code on GitHub</a></p>
   </div>
 </footer>
 <script type="module" src="/app.js"></script>

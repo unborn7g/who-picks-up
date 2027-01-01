@@ -61,7 +61,7 @@ const MODES = {
 const SAMPLE = { voice: ['/samples/voicemail.mp3', 'Skylark voicemail (made up).mp3', 'audio/mpeg', 'Try a made-up voicemail'], file: ['/samples/id-card.png', 'Brightwater ID card (made up).png', 'image/png', 'Try a made-up ID card'] };
 let mode = 'number';
 function drawModes() {
-  const live = Object.entries(MODES).filter(([k]) => k !== 'voice' || status.voice);
+  const live = Object.entries(MODES).filter(([k]) => STATIC ? k === 'number' || k === 'text' : k !== 'voice' || status.voice);
   $('#modes').innerHTML = live.map(([k, m]) => `<button type="button" role="radio" aria-checked="${k === mode}" data-m="${k}">${m.label}</button>`).join('');
   $('#field').innerHTML = MODES[mode].draw();
   const f = $('#file'); relay(); if (!f) return;
@@ -225,7 +225,7 @@ function drawBook() {
   $('#bkn').textContent = `The ${all.length} official pages it rereads`;
   $('#rows').innerHTML = all.map(h => `<a href="${esc(h.source)}" rel="noreferrer" data-h="${esc(h.name)}"><span class="dot ${h.closed ? 'x' : h.proof?.ok ? 'ok' : ''}"></span><b>${esc(h.name)}</b><span class="n">${h.closed ? 'closed ' + esc(h.closed.when) : esc(h.first || mainNumber(h))}</span></a>`).join('');
   $('#nightmsg').textContent = book.night ? `Last shift, ${day(book.night.at)}: ${book.night.ok} of ${book.night.total} official pages confirmed.` : '';
-  drawBill(); if (STATIC && book.shift) $('#run').textContent = 'Play back its last shift';
+  drawBill(); if (STATIC) { $('#run').hidden = !book.shift; $('#run').textContent = 'Play back its last shift'; $('#other').hidden = true; }
 }
 const lg = $('#shift'), steps = () => [...lg.children].filter(x => !x.hidden); [...lg.children].forEach(l => l.append(document.createElement('i')));
 const light = k => { for (const l of steps()) { l.classList.add('on'); if (l.dataset.k === k) break; } };
@@ -268,7 +268,7 @@ async function replay() {
   await wait(700); light('done'); b.disabled = false; drawBook();
 }
 $('#run').addEventListener('click', () => {
-  if (STATIC) { if (book.shift) return replay(); $('#nightmsg').textContent = STATIC.noNight; return sampleShift(); }
+  if (STATIC) return replay();
   clearTimeout(sampleShift.h); dark(); const b = $('#run'); b.disabled = true; let n = 0; light('wake');
   clearDots(); $('#nightmsg').textContent = 'Waking up.'; billTop(new Date(), false); $('#lines').innerHTML = ''; $('#billf').textContent = '';
   const s = new EventSource('/api/night'), total = pages().length;
@@ -286,32 +286,32 @@ $('#run').addEventListener('click', () => {
 const any = a => a[Math.floor(Math.random() * a.length)], here = p => STATIC ? p : location.origin + p;
 const us = v => /^1-\d{3}-\d{3}-\d{4}$/.test(v);
 const TESTS = [
-  { t: 'Break one digit of a real number', d: 'A real company, one digit changed at random.', run: async set => {
+  { t: 'Break one digit of a real number', d: 'A real company, one digit changed at random.', run: async () => {
     const c = any(book.companies.filter(x => !x.madeup && x.numbers.some(us))), v = any(c.numbers.filter(us)), at = any([8, 10, 11, 12, 13]), put = d => v.slice(0, at) + d + v.slice(at + 1), bad = put(any([...'0123456789'].filter(d => !book.companies.some(x => x.numbers.includes(put(d))))));
-    set(`${c.name}: we changed ${v} to ${bad}.`); const r = await post('/api/number', { number: bad, company: c.name }), x = r.results[0];
-    return [BAD.includes(x.verdict), `${bad} isn’t ${its(brief(c.name))}. Caught.`, r]; } },
-  { t: 'Leave a real one alone', d: 'The same check must not cry wolf.', run: async set => {
-    const c = any(book.companies.filter(x => !x.madeup && x.numbers.some(us))), v = any(c.numbers.filter(us)); set(`${c.name}: ${v}.`);
+    const r = await post('/api/number', { number: bad, company: c.name }), x = r.results[0];
+    return [BAD.includes(x.verdict), `We changed ${its(brief(c.name))} ${v} to ${bad}. Caught.`, r]; } },
+  { t: 'Leave a real one alone', d: 'The same check must not cry wolf.', run: async () => {
+    const c = any(book.companies.filter(x => !x.madeup && x.numbers.some(us))), v = any(c.numbers.filter(us));
     const r = await post('/api/number', { number: v, company: c.name }); return [r.results[0].verdict === 'right', `${v} is ${its(brief(c.name))}. Passed.`, r]; } },
-  { t: 'Read a planted file', d: 'Our made-up copy of one, with digits in a fancy font so that filters miss them.', run: async () => {
+  { t: 'Read a planted file', d: 'A made-up copy of a fake support file.', run: async () => {
     const r = await post('/api/check', { url: STATIC ? 'westbrook-library.example' : here('/planted') }), x = r.results.find(y => y.verdict === 'poses'); return [!!x, x ? `Its number has now said it is ${x.poses.length} companies. Caught.` : 'It missed this one.', r]; } },
   { t: 'Read a school’s help page', d: 'Made up, with three planted mistakes among good numbers.', run: async () => {
     const r = await post('/api/check', { url: STATIC ? 'larkfield-high.example' : here('/demo') }), bad = r.results.filter(x => BAD.includes(x.verdict)).length, ok = r.results.filter(x => x.verdict === 'right').length; return [bad === 3, `${bad} of 3 mistakes found, and ${count(ok, 'good number', 'good numbers')} left alone.`, r]; } },
 ];
 const drawTests = () => { $('#tests').innerHTML = TESTS.map(x => `<li><span class="m"></span><div><b>${x.t}</b><p>${x.d}</p></div><span class="t"></span></li>`).join(''); };
 $('#test').addEventListener('click', async () => {
-  const b = $('#test'); b.disabled = true; drawTests(); const li = [...$('#tests').children], t0 = performance.now(); let pass = 0; $('#testmsg').textContent = 'Running.';
+  const b = $('#test'); b.disabled = true; drawTests(); const li = [...$('#tests').children]; let pass = 0; $('#testmsg').textContent = 'Running.';
   for (const [i, x] of TESTS.entries()) {
     const el = li[i], p = el.querySelector('p'), t = performance.now(); el.className = 'on';
-    const clock = setInterval(() => { el.querySelector('.t').textContent = `${((performance.now() - t) / 1000).toFixed(1)} s`; }, 100);
     try {
-      const [[ok, text, r]] = await Promise.all([x.run(s => { p.innerHTML = txt(s); }), wait(2200)]);
+      const [ok, text, r] = await x.run(), ms = performance.now() - t;
+      el.querySelector('.t').textContent = ms < 1000 ? `${Math.max(1, Math.round(ms))} ms` : `${(ms / 1000).toFixed(1)} s`;
       el.className = ok ? 'ok' : 'no'; pass += ok; p.innerHTML = `${txt(text)}${r.id ? ` <a href="/r/${r.id}">Open the answer</a>` : ''}`;
       el.querySelector('.m').innerHTML = IC(ok ? 'M4.5 12.5l5 5 10-11' : 'M6 6l12 12M18 6L6 18').replace(/ style="[^"]*"/, '');
     } catch (e) { el.className = 'no'; p.textContent = e.message; }
-    clearInterval(clock);
+    if (i < TESTS.length - 1) await wait(calm ? 0 : 550);   // a moment to read each line; it isn't part of the time shown
   }
-  $('#testmsg').textContent = `${pass} of ${TESTS.length} passed in ${Math.round((performance.now() - t0) / 1000)} seconds.`; b.disabled = false; b.textContent = 'Run it again';
+  $('#testmsg').textContent = `${pass} of ${TESTS.length} passed.`; b.disabled = false; b.textContent = 'Run it again';
 });
 
 // The button on the first screen takes you straight into the test and starts it.
