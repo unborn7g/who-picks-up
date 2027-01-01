@@ -204,3 +204,5 @@ footer{background:var(--wine);color:#FFEDEAd9;padding:52px 0 64px}footer p{max-w
 #ysp #parts{margin-top:72px}
 @media(min-width:801px){.why4 dl.three{grid-template-columns:repeat(3,1fr)}}footer .code{margin-top:14px}footer .code a{color:#FFBECC;display:inline-block;padding:8px 0}
 .btn[hidden]{display:none}
+
+.yet{margin:0 0 18px;max-width:60ch}

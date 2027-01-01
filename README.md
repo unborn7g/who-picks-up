@@ -9,13 +9,19 @@
 
 # Who Picks Up
 
-**An agent that works the night shift on phone numbers.** It lives on its own Fly.io Sprite. It rereads the official page behind every number in its book, checks the pages it has been asked to watch, and opens a GitHub issue with the exact fix when one of them would send people to the wrong place. When the page is right, it closes the issue and goes back to sleep.
+**An agent that works the night shift on phone numbers.** It's built to live on its own Fly.io Sprite: reread the official page behind every number in its book, check the pages it has been asked to watch, and open a GitHub issue with the exact fix when one of them would send people to the wrong place. When the page is right, it closes the issue and goes back to sleep.
 
 You can also hand it a number yourself. It looks for it on the company's own page, and remembers every company that number has said it was. Crisis helplines on school pages and ID cards go through the same check.
 
 **[Open the live page](https://unborn7g.github.io/who-picks-up/)** and press **60-second test**.
 
 Built during Fly.io Hack-mas, December 2026.
+
+## What has run, and what hasn't
+
+- **Runs today, on the live page:** checking a number or pasted text, the 60-second test, and the book of 28 companies and 39 helplines.
+- **Hasn't run on a Sprite yet.** Fly.io's account check blocked ours before the agent could start. `setup.sh` is written for one and was rehearsed on an ordinary Linux machine.
+- **Tested with stand-ins only:** the GitHub, Box and Deepgram connectors. No real issue, Box note or voicemail has gone through them yet.
 
 ## Test it in 60 seconds
 
@@ -61,11 +67,13 @@ No AI guesses a phone number. Plain rules decide, and every rule has a test (`np
 
 ## The night shift
 
-On each shift the Sprite wakes, opens the 58 official pages behind the numbers in its book, and confirms each number is still printed there (`src/nightly.js`). It never changes the book by itself. For a page it watches, it opens a GitHub issue with the exact fix and closes it once the page is right (`src/github.js`). Then it goes back to sleep. It can wake itself every night with the timer in the [set-up steps](#put-your-own-on-the-line); our own copy has that timer off for now, to save Fly.io credit. Everything it does gets a line and a time, and the page shows that log as it was written. A page that a visitor asks it to watch stays private: its address never goes into the log.
+This is what a shift is built to do. The Sprite wakes, opens the 58 official pages behind the numbers in its book, and confirms each number is still printed there (`src/nightly.js`). It never changes the book by itself. For a page it watches, it opens a GitHub issue with the exact fix and closes it once the page is right (`src/github.js`). Then it goes back to sleep. It can wake itself every night with the timer in the [set-up steps](#put-your-own-on-the-line). Everything it does gets a line and a time, and the page shows that log as it was written. A page that a visitor asks it to watch stays private: its address never goes into the log.
 
 ## Who does what
 
-- **Fly.io Sprite: its own computer.** It sleeps there between shifts, and everything it has learned is still there when it wakes.
+This is how it's built. See [what has run](#what-has-run-and-what-hasnt).
+
+- **Fly.io Sprite: its own computer.** It's made to sleep there between shifts and keep everything it has learned.
 - **GitHub: where it reports.** Each wrong number on a page it watches gets an issue with the right one in it, and the issue closes once the page is fixed (`src/github.js`).
 - **Box: where files come in.** Drop an ID card or a poster in one folder before it's printed. It checks every number and leaves a note beside the file (`src/box.js`).
 - **Deepgram: its ears.** It turns a voicemail into text, so the number you were told to call gets checked like any other (`src/voice.js`).
