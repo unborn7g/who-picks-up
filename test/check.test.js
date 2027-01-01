@@ -138,3 +138,9 @@ test('finding a company by the name people type', () => {
   assert.equal(findCompany('Delta', c)?.id, 'delta'); assert.equal(findCompany('southwest', c)?.id, 'southwest'); assert.equal(findCompany('Wells fargo bank', c)?.id, 'wells'); assert.equal(findCompany('xyz', c), null);
 });
 test('live scam numbers are masked', () => assert.equal(mask('1-803-555-0142'), '1-803-•••-••42'));
+
+test('the GitHub connector can only open issues in our own repository', async () => {
+  const { allowed, REPO } = await import('../src/github.js');
+  assert.ok(allowed(`/repos/${REPO}/issues`)); assert.ok(allowed(`/repos/${REPO}/issues/7`));
+  for (const p of ['/repos/unborn7g/other/issues', `/repos/${REPO}/contents/a`, `/repos/${REPO}/issues/7/../../../other/issues`, '/user/repos', `/repos/${REPO}x/issues`]) assert.ok(!allowed(p), p);
+});

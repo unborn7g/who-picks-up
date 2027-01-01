@@ -74,7 +74,7 @@ right │ one number, many companies │ not on its own page │ one digit off �
 - One number can only be caught posing as twelve companies if something remembers the first eleven. That memory lives on the Sprite's disk and survives every sleep.
 - It opens planted files from strangers, so it lives in a computer that holds nothing else and can be rolled back to a checkpoint.
 - It works for a few minutes a night and sleeps the rest.
-- Its GitHub and search sign-ins stay with the connectors. There is no token in this code or on that disk.
+- Its GitHub and search sign-ins stay with the connectors. There is no token in this code or on that disk. The code refuses to touch any repository but the one named in `package.json`.
 
 ## Run your own
 
