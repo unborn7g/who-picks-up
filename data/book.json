@@ -1,0 +1,890 @@
+{
+ "updated": "2027-01-01",
+ "helplines": [
+  {
+   "id": "988",
+   "name": "988 Suicide & Crisis Lifeline",
+   "country": "US",
+   "who": "Anyone in the US in a suicidal or mental health crisis",
+   "aliases": [
+    "988 suicide & crisis lifeline",
+    "988 suicide and crisis lifeline",
+    "suicide & crisis lifeline",
+    "suicide and crisis lifeline",
+    "national suicide prevention lifeline",
+    "suicide prevention lifeline",
+    "national suicide hotline",
+    "national suicide prevention hotline",
+    "suicide prevention hotline",
+    "suicide hotline",
+    "988 lifeline",
+    "988lifeline"
+   ],
+   "numbers": [
+    {
+     "value": "988",
+     "use": "call"
+    },
+    {
+     "value": "988",
+     "use": "text"
+    },
+    {
+     "value": "1-800-273-8255",
+     "use": "call",
+     "old": true,
+     "note": "The old ten-digit number. It was still listed as working in 2022, but 988 is the number to print now."
+    }
+   ],
+   "source": "https://988lifeline.org/contact-us/"
+  },
+  {
+   "id": "veterans",
+   "name": "Veterans Crisis Line",
+   "country": "US",
+   "who": "US veterans, service members and their families",
+   "aliases": [
+    "veterans crisis line",
+    "veteran's crisis line",
+    "veterans' crisis line",
+    "veterans crisis hotline",
+    "veterans suicide",
+    "military crisis line"
+   ],
+   "numbers": [
+    {
+     "value": "988",
+     "use": "call",
+     "ext": "then press 1"
+    },
+    {
+     "value": "838255",
+     "use": "text"
+    },
+    {
+     "value": "1-800-273-8255",
+     "use": "call",
+     "ext": "then press 1",
+     "old": true,
+     "note": "The older way in. The VA said in 2022 that it stays available, but 988 then press 1 is the number to print now."
+    }
+   ],
+   "source": "https://www.veteranscrisisline.net/get-help-now/hotline/"
+  },
+  {
+   "id": "ctl-us",
+   "name": "Crisis Text Line",
+   "country": "US",
+   "who": "Anyone in the US who would rather text",
+   "aliases": [
+    "crisis text line"
+   ],
+   "numbers": [
+    {
+     "value": "741741",
+     "use": "text",
+     "word": "HOME"
+    }
+   ],
+   "source": "https://www.crisistextline.org/text-us/"
+  },
+  {
+   "id": "trevor",
+   "name": "The Trevor Project",
+   "country": "US",
+   "who": "LGBTQ+ young people in the US",
+   "aliases": [
+    "trevor project",
+    "trevorlifeline",
+    "trevor lifeline",
+    "trevor helpline",
+    "trevor hotline",
+    "trevortext"
+   ],
+   "numbers": [
+    {
+     "value": "1-866-488-7386",
+     "use": "call"
+    },
+    {
+     "value": "678-678",
+     "use": "text",
+     "word": "START"
+    },
+    {
+     "value": "1-866-803-3699",
+     "use": "tty"
+    }
+   ],
+   "source": "https://www.thetrevorproject.org/get-help/"
+  },
+  {
+   "id": "samhsa",
+   "name": "SAMHSA National Helpline",
+   "country": "US",
+   "who": "Mental health and substance use, in the US",
+   "aliases": [
+    "samhsa national helpline",
+    "samhsa's national helpline",
+    "samhsa helpline",
+    "samhsa",
+    "substance abuse and mental health services administration"
+   ],
+   "numbers": [
+    {
+     "value": "1-800-662-4357",
+     "use": "call"
+    },
+    {
+     "value": "435748",
+     "use": "text",
+     "word": "your ZIP code"
+    },
+    {
+     "value": "1-800-487-4889",
+     "use": "tty"
+    }
+   ],
+   "source": "https://www.samhsa.gov/find-support/in-crisis"
+  },
+  {
+   "id": "disaster",
+   "name": "Disaster Distress Helpline",
+   "country": "US",
+   "who": "People in the US affected by a disaster",
+   "aliases": [
+    "disaster distress helpline"
+   ],
+   "numbers": [
+    {
+     "value": "1-800-985-5990",
+     "use": "call"
+    },
+    {
+     "value": "1-800-985-5990",
+     "use": "text"
+    }
+   ],
+   "source": "https://www.samhsa.gov/find-support/in-crisis"
+  },
+  {
+   "id": "ndvh",
+   "name": "National Domestic Violence Hotline",
+   "country": "US",
+   "who": "Anyone in the US facing abuse at home",
+   "aliases": [
+    "national domestic violence hotline",
+    "domestic violence hotline",
+    "domestic abuse hotline",
+    "thehotline.org"
+   ],
+   "numbers": [
+    {
+     "value": "1-800-799-7233",
+     "use": "call"
+    },
+    {
+     "value": "88788",
+     "use": "text",
+     "word": "START"
+    },
+    {
+     "value": "1-855-812-1001",
+     "use": "video"
+    },
+    {
+     "value": "1-800-787-3224",
+     "use": "tty",
+     "quiet": true
+    }
+   ],
+   "source": "https://www.thehotline.org/get-help/"
+  },
+  {
+   "id": "rainn",
+   "name": "National Sexual Assault Hotline (RAINN)",
+   "country": "US",
+   "who": "Survivors of sexual assault in the US",
+   "aliases": [
+    "rainn",
+    "national sexual assault hotline",
+    "sexual assault hotline"
+   ],
+   "numbers": [
+    {
+     "value": "1-800-656-4673",
+     "use": "call"
+    },
+    {
+     "value": "64673",
+     "use": "text",
+     "word": "HOPE"
+    }
+   ],
+   "source": "https://rainn.org/"
+  },
+  {
+   "id": "poison",
+   "name": "Poison Help",
+   "country": "US",
+   "who": "Poisoning, anywhere in the US",
+   "aliases": [
+    "poison help",
+    "poison control"
+   ],
+   "numbers": [
+    {
+     "value": "1-800-222-1222",
+     "use": "call"
+    }
+   ],
+   "source": "https://poisonhelp.hrsa.gov/"
+  },
+  {
+   "id": "lgbt-national",
+   "name": "LGBT National Hotline",
+   "country": "US",
+   "who": "LGBTQIA+ people of any age",
+   "aliases": [
+    "lgbt national hotline",
+    "lgbt national help center",
+    "glbt national hotline",
+    "gay, lesbian, bisexual and transgender national hotline"
+   ],
+   "numbers": [
+    {
+     "value": "1-888-843-4564",
+     "use": "call"
+    },
+    {
+     "value": "1-888-688-5428",
+     "use": "call",
+     "label": "Coming Out line"
+    },
+    {
+     "value": "1-888-234-7243",
+     "use": "call",
+     "label": "Senior line"
+    },
+    {
+     "value": "1-800-246-7743",
+     "use": "call",
+     "label": "Youth Talkline"
+    }
+   ],
+   "source": "https://lgbthotline.org/contact/"
+  },
+  {
+   "id": "maternal",
+   "name": "National Maternal Mental Health Hotline",
+   "country": "US",
+   "who": "Pregnant women and new parents in the US",
+   "aliases": [
+    "maternal mental health hotline"
+   ],
+   "numbers": [
+    {
+     "value": "1-833-852-6262",
+     "use": "call"
+    },
+    {
+     "value": "1-833-852-6262",
+     "use": "text"
+    }
+   ],
+   "source": "https://mchb.hrsa.gov/national-maternal-mental-health-hotline"
+  },
+  {
+   "id": "anad",
+   "name": "ANAD Eating Disorders Helpline",
+   "country": "US",
+   "who": "People with an eating disorder in the US",
+   "aliases": [
+    "anad",
+    "national association of anorexia"
+   ],
+   "numbers": [
+    {
+     "value": "1-888-375-7767",
+     "use": "call"
+    }
+   ],
+   "source": "https://anad.org/"
+  },
+  {
+   "id": "alliance-ed",
+   "name": "National Alliance for Eating Disorders",
+   "country": "US",
+   "who": "People with an eating disorder in the US",
+   "aliases": [
+    "national alliance for eating disorders",
+    "alliance for eating disorders"
+   ],
+   "numbers": [
+    {
+     "value": "1-866-662-1235",
+     "use": "call"
+    }
+   ],
+   "source": "https://www.allianceforeatingdisorders.com/"
+  },
+  {
+   "id": "neda",
+   "name": "National Eating Disorders Association helpline",
+   "country": "US",
+   "who": "People with an eating disorder in the US",
+   "aliases": [
+    "national eating disorders association",
+    "national eating disorder association",
+    "neda",
+    "national eating disorders helpline"
+   ],
+   "numbers": [
+    {
+     "value": "1-800-931-2237",
+     "use": "call",
+     "closed": true
+    }
+   ],
+   "source": "https://www.nationaleatingdisorders.org/get-help/",
+   "closed": {
+    "when": "2023",
+    "say": "NEDA closed its helpline in 2023, and its get-help page no longer lists one.",
+    "instead": [
+     "alliance-ed",
+     "anad"
+    ]
+   }
+  },
+  {
+   "id": "teenline",
+   "name": "Teen Line",
+   "country": "US",
+   "who": "Teenagers who want to talk to another teenager",
+   "aliases": [
+    "teen line",
+    "teenline"
+   ],
+   "numbers": [
+    {
+     "value": "1-800-852-8336",
+     "use": "call"
+    },
+    {
+     "value": "839863",
+     "use": "text",
+     "word": "TEEN"
+    }
+   ],
+   "source": "https://didihirsch.org/teenline/support-line/"
+  },
+  {
+   "id": "trafficking",
+   "name": "National Human Trafficking Hotline",
+   "country": "US",
+   "who": "Victims of trafficking in the US",
+   "aliases": [
+    "human trafficking hotline",
+    "human trafficking resource center",
+    "trafficking hotline"
+   ],
+   "numbers": [
+    {
+     "value": "1-888-373-7888",
+     "use": "call"
+    },
+    {
+     "value": "233733",
+     "use": "text",
+     "word": "HELP"
+    }
+   ],
+   "source": "https://humantraffickinghotline.org/en/contact"
+  },
+  {
+   "id": "childhelp",
+   "name": "Childhelp National Child Abuse Hotline",
+   "country": "US",
+   "who": "Children, and adults worried about a child, in the US and Canada",
+   "aliases": [
+    "childhelp",
+    "national child abuse hotline",
+    "child abuse hotline"
+   ],
+   "numbers": [
+    {
+     "value": "1-800-422-4453",
+     "use": "call"
+    },
+    {
+     "value": "1-800-422-4453",
+     "use": "text"
+    }
+   ],
+   "source": "https://www.childhelphotline.org/"
+  },
+  {
+   "id": "gambling",
+   "name": "National Problem Gambling Helpline",
+   "country": "US",
+   "who": "Anyone in the US worried about gambling",
+   "aliases": [
+    "problem gambling helpline",
+    "problem gambling hotline",
+    "council on problem gambling",
+    "problem gambling"
+   ],
+   "numbers": [
+    {
+     "value": "1-800-697-3738",
+     "use": "call"
+    },
+    {
+     "value": "1-800-522-4700",
+     "use": "call",
+     "old": true,
+     "note": "The earlier number. The service now prints 1-800-MY-RESET (1-800-697-3738)."
+    }
+   ],
+   "source": "https://www.ncpgambling.org/help-treatment/"
+  },
+  {
+   "id": "translifeline",
+   "name": "Trans Lifeline",
+   "country": "US",
+   "who": "Trans and questioning people",
+   "aliases": [
+    "trans lifeline"
+   ],
+   "numbers": [
+    {
+     "value": "1-877-565-8860",
+     "use": "call"
+    },
+    {
+     "value": "1-877-330-6366",
+     "use": "call",
+     "label": "Canada"
+    }
+   ],
+   "source": "https://translifeline.org/hotline/"
+  },
+  {
+   "id": "loveisrespect",
+   "name": "love is respect",
+   "country": "US",
+   "who": "Teenagers and young adults in unhealthy relationships",
+   "aliases": [
+    "love is respect",
+    "loveisrespect",
+    "teen dating abuse helpline",
+    "teen dating violence hotline"
+   ],
+   "numbers": [
+    {
+     "value": "1-866-331-9474",
+     "use": "call"
+    },
+    {
+     "value": "22522",
+     "use": "text",
+     "word": "LOVEIS"
+    }
+   ],
+   "source": "https://www.loveisrespect.org/get-relationship-help-24-7-365/"
+  },
+  {
+   "id": "runaway",
+   "name": "National Runaway Safeline",
+   "country": "US",
+   "who": "Young people who have left home or are thinking about it",
+   "aliases": [
+    "national runaway safeline",
+    "runaway safeline",
+    "runaway hotline",
+    "runaway switchboard"
+   ],
+   "numbers": [
+    {
+     "value": "1-800-786-2929",
+     "use": "call"
+    },
+    {
+     "value": "1-800-786-2929",
+     "use": "text"
+    }
+   ],
+   "source": "https://www.1800runaway.org/youth-teens"
+  },
+  {
+   "id": "strongheart",
+   "name": "StrongHearts Native Helpline",
+   "country": "US",
+   "who": "Native American and Alaska Native people facing abuse",
+   "aliases": [
+    "strongheart",
+    "stronghearts"
+   ],
+   "numbers": [
+    {
+     "value": "1-844-762-8483",
+     "use": "call"
+    },
+    {
+     "value": "1-844-762-8483",
+     "use": "text"
+    }
+   ],
+   "source": "https://strongheartshelpline.org/get-help"
+  },
+  {
+   "id": "nami",
+   "name": "NAMI HelpLine",
+   "country": "US",
+   "who": "Questions about mental illness, weekdays, in the US",
+   "aliases": [
+    "nami helpline",
+    "nami",
+    "national alliance on mental illness"
+   ],
+   "numbers": [
+    {
+     "value": "1-800-950-6264",
+     "use": "call"
+    },
+    {
+     "value": "62640",
+     "use": "text",
+     "word": "NAMI"
+    }
+   ],
+   "source": "https://www.nami.org/family"
+  },
+  {
+   "id": "papyrus",
+   "name": "HOPELINE247 (PAPYRUS)",
+   "country": "UK",
+   "who": "Was for people under 35 with thoughts of suicide",
+   "aliases": [
+    "hopeline247",
+    "hopeline 247",
+    "hopeline24/7",
+    "hopeline 24/7",
+    "hopelineuk",
+    "hopeline uk",
+    "papyrus",
+    "hopeline"
+   ],
+   "numbers": [
+    {
+     "value": "0800 068 4141",
+     "use": "call",
+     "closed": true
+    },
+    {
+     "value": "88247",
+     "use": "text",
+     "closed": true
+    },
+    {
+     "value": "07786 209697",
+     "use": "text",
+     "closed": true,
+     "quiet": true
+    },
+    {
+     "value": "07860 039967",
+     "use": "text",
+     "closed": true,
+     "quiet": true
+    }
+   ],
+   "source": "https://opusllp.com/restructuring-insolvency/case-papyrus-in-administration/",
+   "closed": {
+    "when": "September 2026",
+    "say": "The charity behind it went into administration on 7 September 2026. Its administrators say the line is no longer operating.",
+    "instead": [
+     "samaritans",
+     "shout",
+     "childline"
+    ]
+   }
+  },
+  {
+   "id": "samaritans",
+   "name": "Samaritans",
+   "country": "UK",
+   "who": "Anyone in the UK or Ireland, day or night",
+   "aliases": [
+    "samaritans"
+   ],
+   "numbers": [
+    {
+     "value": "116 123",
+     "use": "call"
+    }
+   ],
+   "source": "https://www.samaritans.org/how-we-can-help/contact-samaritan/talk-us-phone/"
+  },
+  {
+   "id": "childline",
+   "name": "Childline",
+   "country": "UK",
+   "who": "Anyone under 19 in the UK",
+   "aliases": [
+    "childline",
+    "child line"
+   ],
+   "numbers": [
+    {
+     "value": "0800 1111",
+     "use": "call"
+    }
+   ],
+   "source": "https://www.childline.org.uk/get-support/contacting-childline/"
+  },
+  {
+   "id": "shout",
+   "name": "Shout",
+   "country": "UK",
+   "who": "Anyone in the UK who would rather text",
+   "aliases": [
+    "giveusashout",
+    "give us a shout",
+    "shout crisis text",
+    "crisis text line uk",
+    "text shout"
+   ],
+   "numbers": [
+    {
+     "value": "85258",
+     "use": "text",
+     "word": "SHOUT"
+    }
+   ],
+   "source": "https://giveusashout.org/get-help/"
+  },
+  {
+   "id": "uk-da",
+   "name": "National Domestic Abuse Helpline",
+   "country": "UK",
+   "who": "Women in the UK facing abuse at home",
+   "aliases": [
+    "national domestic abuse helpline",
+    "national domestic violence helpline",
+    "refuge"
+   ],
+   "numbers": [
+    {
+     "value": "0808 2000 247",
+     "use": "call"
+    }
+   ],
+   "source": "https://www.nationaldahelpline.org.uk/"
+  },
+  {
+   "id": "nspcc",
+   "name": "NSPCC Helpline",
+   "country": "UK",
+   "who": "Adults worried about a child, in the UK",
+   "aliases": [
+    "nspcc"
+   ],
+   "numbers": [
+    {
+     "value": "0808 800 5000",
+     "use": "call"
+    }
+   ],
+   "source": "https://www.nspcc.org.uk/about-us/our-services/nspcc-helpline/"
+  },
+  {
+   "id": "youngminds",
+   "name": "YoungMinds Parents Helpline",
+   "country": "UK",
+   "who": "Parents worried about a child's mental health",
+   "aliases": [
+    "youngminds",
+    "young minds"
+   ],
+   "numbers": [
+    {
+     "value": "0808 802 5544",
+     "use": "call"
+    }
+   ],
+   "source": "https://youngminds.org.uk/find-help/for-parents/parents-helpline/"
+  },
+  {
+   "id": "ca-988",
+   "name": "9-8-8 Suicide Crisis Helpline",
+   "country": "CA",
+   "who": "Anyone in Canada thinking about suicide",
+   "aliases": [
+    "9-8-8",
+    "suicide crisis helpline",
+    "talk suicide canada"
+   ],
+   "numbers": [
+    {
+     "value": "988",
+     "use": "call"
+    },
+    {
+     "value": "988",
+     "use": "text"
+    }
+   ],
+   "source": "https://988.ca/"
+  },
+  {
+   "id": "kidshelp",
+   "name": "Kids Help Phone",
+   "country": "CA",
+   "who": "Young people in Canada",
+   "aliases": [
+    "kids help phone"
+   ],
+   "numbers": [
+    {
+     "value": "1-800-668-6868",
+     "use": "call"
+    },
+    {
+     "value": "686868",
+     "use": "text",
+     "word": "CONNECT"
+    }
+   ],
+   "source": "https://kidshelpphone.ca/"
+  },
+  {
+   "id": "lifeline-au",
+   "name": "Lifeline Australia",
+   "country": "AU",
+   "who": "Anyone in Australia",
+   "aliases": [
+    "lifeline australia",
+    "lifeline"
+   ],
+   "numbers": [
+    {
+     "value": "13 11 14",
+     "use": "call"
+    },
+    {
+     "value": "0477 13 11 14",
+     "use": "text"
+    }
+   ],
+   "source": "https://www.lifeline.org.au/"
+  },
+  {
+   "id": "kids-au",
+   "name": "Kids Helpline",
+   "country": "AU",
+   "who": "Young people aged 5 to 25 in Australia",
+   "aliases": [
+    "kids helpline"
+   ],
+   "numbers": [
+    {
+     "value": "1800 55 1800",
+     "use": "call"
+    }
+   ],
+   "source": "https://kidshelpline.com.au/"
+  },
+  {
+   "id": "beyondblue",
+   "name": "Beyond Blue",
+   "country": "AU",
+   "who": "Anyone in Australia",
+   "aliases": [
+    "beyond blue",
+    "beyondblue"
+   ],
+   "numbers": [
+    {
+     "value": "1300 22 4636",
+     "use": "call"
+    }
+   ],
+   "source": "https://www.beyondblue.org.au/get-support"
+  },
+  {
+   "id": "mensline",
+   "name": "MensLine Australia",
+   "country": "AU",
+   "who": "Men in Australia",
+   "aliases": [
+    "mensline"
+   ],
+   "numbers": [
+    {
+     "value": "1300 78 99 78",
+     "use": "call"
+    }
+   ],
+   "source": "https://mensline.org.au/"
+  },
+  {
+   "id": "scbs",
+   "name": "Suicide Call Back Service",
+   "country": "AU",
+   "who": "Anyone in Australia affected by suicide",
+   "aliases": [
+    "suicide call back service"
+   ],
+   "numbers": [
+    {
+     "value": "1300 659 467",
+     "use": "call"
+    }
+   ],
+   "source": "https://www.suicidecallbackservice.org.au/"
+  },
+  {
+   "id": "1800respect",
+   "name": "1800RESPECT",
+   "country": "AU",
+   "who": "Anyone in Australia facing domestic or sexual violence",
+   "aliases": [
+    "1800respect",
+    "1800 respect"
+   ],
+   "numbers": [
+    {
+     "value": "1800 737 732",
+     "use": "call"
+    },
+    {
+     "value": "0458 737 732",
+     "use": "text"
+    }
+   ],
+   "source": "https://www.1800respect.org.au/"
+  },
+  {
+   "id": "nz-1737",
+   "name": "1737, need to talk?",
+   "country": "NZ",
+   "who": "Anyone in New Zealand",
+   "aliases": [
+    "1737",
+    "need to talk"
+   ],
+   "numbers": [
+    {
+     "value": "1737",
+     "use": "call"
+    },
+    {
+     "value": "1737",
+     "use": "text"
+    }
+   ],
+   "source": "https://1737.org.nz/"
+  }
+ ]
+}

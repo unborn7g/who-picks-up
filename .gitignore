@@ -1,0 +1,5 @@
+node_modules/
+wpu-data/
+*.log
+.env
+dist/

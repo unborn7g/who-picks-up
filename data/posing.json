@@ -1,0 +1,35 @@
+[
+ {
+  "hash": "987dae5e3c087b111105dcd9b2fc416644f8d51dd430b775643e99b68a568784",
+  "shown": "+1 803 ••• ••10",
+  "companies": [
+   "copa",
+   "cathay",
+   "iberia",
+   "priceline",
+   "justfly",
+   "delta",
+   "breeze",
+   "southwest",
+   "united",
+   "frontier",
+   "ba",
+   "expedia"
+  ],
+  "files": 12,
+  "read": "2027-01-01",
+  "note": "Read in files planted on other people’s websites. Those sites were abused, so we don’t name them."
+ },
+ {
+  "hash": "1aa699adb7847562d8f23973fe93a0f15cf33c7ed16f4d90dd296d852e9b8b15",
+  "shown": "(803) 555-0142",
+  "companies": [
+   "skylark",
+   "harbour",
+   "tripnest"
+  ],
+  "files": 3,
+  "read": "2027-01-01",
+  "madeup": true
+ }
+]

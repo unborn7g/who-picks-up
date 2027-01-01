@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who Picks Up: check a phone number before you call it</title>
+<meta name="description" content="Is that really the airline’s number? Who Picks Up checks it against the company’s own page, and catches one number posing as many companies. It checks school helplines too.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the checker</a>
+<header class="top">
+  <a class="brand" href="/">Who Picks Up</a>
+  <nav aria-label="Sections"><a href="/#helplines">School helplines</a><a href="/#happened">It has happened</a><a href="/#book">The night shift</a><a href="/#judges">For judges</a></nav>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="ask">
+      <h1 id="h1">Who really picks up when you call that number?</h1>
+      <p class="lead">You look up an airline’s phone number. A thief has hidden theirs in a file on a real school’s website, so it looks honest. Check it here before you call.</p>
+      <form id="form" novalidate>
+        <div class="modes" role="radiogroup" aria-label="What do you want to check?" id="modes"></div>
+        <div id="field"></div>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="try">
+      <div class="poster" id="poster">
+        <p class="pt">One phone number. Twelve real files we read on 1 January 2027.</p>
+        <div class="nums" id="realnum" aria-label="A phone number that starts with 803 and ends with 10. The rest is hidden."></div>
+        <p class="ps">In those files, it says it is</p>
+        <ul id="names"></ul>
+        <p class="pf">All twelve were hidden on other people’s websites. We cover part of the number so nobody calls it by accident.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="result" hidden tabindex="-1" aria-live="polite"></section>
+
+  <section class="lines" id="helplines">
+    <div class="wrap two">
+      <div>
+        <h2>Sometimes there’s no thief. Just one wrong digit.</h2>
+        <p class="body">Schools, hospitals and councils print crisis helplines once and rarely check them again. The same checker reads those too. It knows 39 helplines in five countries, and it catches a swapped digit, a closed line or an old number.</p>
+        <div class="under" id="under"></div>
+      </div>
+      <div class="idcard" id="card" aria-label="Back of a made-up student ID card"></div>
+    </div>
+  </section>
+
+  <section class="happened" id="happened">
+    <div class="wrap">
+      <h2>It has happened, again and again</h2>
+      <ol id="cases"></ol>
+      <div class="law">
+        <p>And more crisis numbers are being printed. Since 1 July 2026, public schools in California that issue ID cards to grades 7 to 12 have to print one on each new card. By June 2026, 25 US states required colleges to do the same.</p>
+        <p class="srcs"><a href="https://www.cde.ca.gov/ls/mh/ab727letter.asp">California Department of Education</a><a href="https://www.datocms-assets.com/12810/1783949766-afsp-colleges-universities-issue-brief_june-2026.pdf">American Foundation for Suicide Prevention</a></p>
+      </div>
+      <div class="ten">
+        <p class="big">6 of 10</p>
+        <p>We searched for the customer service number of ten big companies on 1 January 2027, with the same words each time. For six of them, a fake support file on somebody else’s website was in the first results.</p>
+      </div>
+      <div class="ten">
+        <p class="big">4 of 10</p>
+        <p>We read ten university help pages the same day, in the order a search gave them. Four had a helpline that was wrong or closed. Ten is a small test both times. It shows the problem is real, not how common it is.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <div class="bookhead">
+        <div>
+          <h2>The night shift</h2>
+          <p>A checker is only as good as the numbers it trusts. So every night this computer wakes up, opens the official page behind each number in its book, and confirms the number is still printed there. Then it goes back to sleep.</p>
+        </div>
+        <div class="run"><button class="btn ghost" id="run" type="button">Run the night shift now</button><p id="nightmsg" role="status"></p></div>
+      </div>
+      <div id="rows" class="rows"></div>
+      <p class="foot">A green dot means the last night shift saw the number on its official page. Not in the book? Paste the company’s web address and we read its own site on the spot.</p>
+    </div>
+  </section>
+
+  <section class="judges" id="judges">
+    <div class="wrap">
+      <h2>For judges: try to fool it in 60 seconds</h2>
+      <ol class="steps">
+        <li><b>Catch a planted file.</b> <button class="link" id="planted" type="button">Read a made-up copy of one</button>. The digits are in a fancy font so that filters miss them. It’s caught anyway, because that number already said it was two other companies.</li>
+        <li><b>Check a real number.</b> <button class="link" id="realone" type="button">Try 1-800-221-1212 for Delta</button>, then change any digit and try again.</li>
+        <li><b>Check a school page.</b> <button class="link" id="demo" type="button">Read the made-up school’s help page</button>. It has three planted mistakes. See if it finds those three and leaves the good numbers alone.</li>
+      </ol>
+      <div class="why">
+        <h3>Why this needs a Sprite</h3>
+        <ul>
+          <li><b>It remembers.</b> Each page it reads adds to what it knows about a number. That memory, on its own disk, is how one number gets caught being twelve companies.</li>
+          <li><b>It opens strangers’ files.</b> Planted PDFs are read inside a computer that holds nothing else and can be rolled back.</li>
+          <li><b>It sleeps.</b> It works for a few minutes a night, and wakes when someone checks a number.</li>
+          <li><b>It acts.</b> Through the GitHub connector it opens an issue with the exact fix for a page it watches, and closes it once the page is right.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="now"><b>Need to talk to someone now?</b> US and Canada: call or text 988. UK and Ireland: call Samaritans on 116 123. Australia: call 13 11 14. Anywhere else: <a href="https://findahelpline.com">findahelpline.com</a>.</p>
+    <p>Who Picks Up never calls or texts a number. It compares what’s printed with what the company or helpline prints itself. “Not on its own page” doesn’t prove a number is a scam, so check on the company’s site or app before you call.</p>
+  </div>
+</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

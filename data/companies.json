@@ -1,0 +1,461 @@
+{
+ "updated": "2027-01-01",
+ "companies": [
+  {
+   "id": "southwest",
+   "name": "Southwest Airlines",
+   "aliases": [
+    "southwest airlines"
+   ],
+   "numbers": [
+    "1-800-435-9792",
+    "1-800-533-1305"
+   ],
+   "source": "https://www.southwest.com/swa-resources/pdfs/corporate-commitments/customer-service-plan.pdf",
+   "domain": "southwest.com"
+  },
+  {
+   "id": "delta",
+   "name": "Delta Air Lines",
+   "aliases": [
+    "delta air lines",
+    "delta airlines"
+   ],
+   "numbers": [
+    "1-800-221-1212",
+    "1-800-323-2323",
+    "1-800-325-1999",
+    "1-800-241-4141",
+    "1-800-847-0578",
+    "1-800-325-8224",
+    "1-404-209-3434",
+    "1-800-511-9629",
+    "1-800-327-2850",
+    "1-800-800-1504",
+    "1-800-225-1366",
+    "1-866-202-1813",
+    "+44 207 660 0767"
+   ],
+   "source": "https://www.delta.com/us/en/need-help/overview",
+   "domain": "delta.com"
+  },
+  {
+   "id": "united",
+   "name": "United Airlines",
+   "aliases": [
+    "united airlines"
+   ],
+   "numbers": [],
+   "source": "https://www.united.com/en/us/fly/help/contact-reservations.html",
+   "domain": "united.com"
+  },
+  {
+   "id": "american",
+   "name": "American Airlines",
+   "aliases": [
+    "american airlines"
+   ],
+   "numbers": [
+    "1-800-433-7300",
+    "1-800-633-3711",
+    "1-800-756-8613",
+    "1-866-824-8717",
+    "1-800-237-0027",
+    "1-800-492-8095",
+    "1-800-744-0006",
+    "1-800-981-4757",
+    "0207 660 2300",
+    "0844 369 9899"
+   ],
+   "source": "https://www.aa.com/web/i18n/customer-service/contact-american/reservations-and-ticket-changes.html",
+   "domain": "aa.com"
+  },
+  {
+   "id": "alaska",
+   "name": "Alaska Airlines",
+   "aliases": [
+    "alaska airlines"
+   ],
+   "numbers": [
+    "1-800-252-7522"
+   ],
+   "source": "https://www.alaskaair.com/content/about-us/help-contact/contact-us",
+   "domain": "alaskaair.com"
+  },
+  {
+   "id": "frontier",
+   "name": "Frontier Airlines",
+   "aliases": [
+    "frontier airlines"
+   ],
+   "numbers": [
+    "1-602-333-5925",
+    "1-720-902-3969"
+   ],
+   "source": "https://faq.flyfrontier.com/help/how-do-i-contact-frontier-airlines",
+   "domain": "flyfrontier.com"
+  },
+  {
+   "id": "breeze",
+   "name": "Breeze Airways",
+   "aliases": [
+    "breeze airways"
+   ],
+   "numbers": [],
+   "source": "https://www.flybreeze.com/support",
+   "domain": "flybreeze.com"
+  },
+  {
+   "id": "jetblue",
+   "name": "JetBlue",
+   "aliases": [
+    "jetblue",
+    "jet blue"
+   ],
+   "numbers": [],
+   "source": "https://www.jetblue.com/contact-us",
+   "domain": "jetblue.com"
+  },
+  {
+   "id": "aircanada",
+   "name": "Air Canada",
+   "aliases": [
+    "air canada"
+   ],
+   "numbers": [
+    "1-888-247-2262",
+    "1-514-393-3333",
+    "1-800-361-5373",
+    "1-514-395-0300",
+    "0808 812 6310"
+   ],
+   "source": "https://www.aircanada.com/ca/en/aco/home/fly/customer-support/contact-us.html",
+   "domain": "aircanada.com"
+  },
+  {
+   "id": "ba",
+   "name": "British Airways",
+   "aliases": [
+    "british airways"
+   ],
+   "numbers": [
+    "1-800-247-9297",
+    "1-800-828-8144",
+    "1-866-393-0961"
+   ],
+   "source": "https://www.britishairways.com/content/en/us/information/help-and-contacts/contact-us",
+   "domain": "britishairways.com"
+  },
+  {
+   "id": "iberia",
+   "name": "Iberia",
+   "aliases": [
+    "iberia airlines",
+    "iberia"
+   ],
+   "numbers": [
+    "1-800-772-4642"
+   ],
+   "source": "https://www.iberia.com/us/contact/",
+   "domain": "iberia.com"
+  },
+  {
+   "id": "copa",
+   "name": "Copa Airlines",
+   "aliases": [
+    "copa airlines"
+   ],
+   "numbers": [],
+   "source": "https://www.copaair.com/en-us/customer-service/call-center/",
+   "domain": "copaair.com"
+  },
+  {
+   "id": "cathay",
+   "name": "Cathay Pacific",
+   "aliases": [
+    "cathay pacific"
+   ],
+   "numbers": [],
+   "source": "https://www.cathaypacific.com/cx/en_US/contact-us.html",
+   "domain": "cathaypacific.com"
+  },
+  {
+   "id": "volaris",
+   "name": "Volaris",
+   "aliases": [
+    "volaris airlines",
+    "volaris"
+   ],
+   "numbers": [
+    "1-855-865-2747",
+    "1-855-425-2002"
+   ],
+   "source": "https://cms.volaris.com/globalassets/pdfs/eng/customerserviceplan.pdf",
+   "domain": "volaris.com"
+  },
+  {
+   "id": "expedia",
+   "name": "Expedia",
+   "aliases": [
+    "expedia"
+   ],
+   "numbers": [],
+   "source": "https://www.expedia.com/lp/b/getintouch",
+   "domain": "expedia.com",
+   "none": "Expedia prints no phone number on its public contact page. The page itself warns that fake Expedia numbers are going around."
+  },
+  {
+   "id": "priceline",
+   "name": "Priceline",
+   "aliases": [
+    "priceline"
+   ],
+   "numbers": [],
+   "source": "https://www.priceline.com/customer-self-service/help/airline-contacts",
+   "domain": "priceline.com"
+  },
+  {
+   "id": "booking",
+   "name": "Booking.com",
+   "aliases": [
+    "booking.com"
+   ],
+   "numbers": [],
+   "source": "https://www.booking.com/customer-service.html",
+   "domain": "booking.com"
+  },
+  {
+   "id": "justfly",
+   "name": "JustFly",
+   "aliases": [
+    "justfly",
+    "just fly"
+   ],
+   "numbers": [],
+   "source": "https://www.justfly.com/",
+   "domain": "justfly.com"
+  },
+  {
+   "id": "airbnb",
+   "name": "Airbnb",
+   "aliases": [
+    "airbnb"
+   ],
+   "numbers": [
+    "1-415-800-5959"
+   ],
+   "source": "https://www.airbnb.com/help/article/1542",
+   "domain": "airbnb.com"
+  },
+  {
+   "id": "coinbase",
+   "name": "Coinbase",
+   "aliases": [
+    "coinbase"
+   ],
+   "numbers": [
+    "1-888-908-7930",
+    "1-844-613-1499",
+    "0808 168 4635",
+    "0151 308 1768",
+    "1-844-208-5005",
+    "1-855-508-5066",
+    "1-855-768-3572",
+    "1-855-496-0686",
+    "1-844-420-0593",
+    "1-646-722-4728"
+   ],
+   "source": "https://help.coinbase.com/en/coinbase/managing-my-account/other/coinbase-support-phone-number",
+   "domain": "coinbase.com"
+  },
+  {
+   "id": "paypal",
+   "name": "PayPal",
+   "aliases": [
+    "paypal"
+   ],
+   "numbers": [],
+   "source": "https://www.paypal.com/us/cshelp/article/how-do-i-contact-paypal-customer-service--help378",
+   "domain": "paypal.com",
+   "none": "PayPal prints no phone number on its public help page. It shows one after you sign in or ask for support there."
+  },
+  {
+   "id": "bofa",
+   "name": "Bank of America",
+   "aliases": [
+    "bank of america"
+   ],
+   "numbers": [
+    "1-800-432-1000",
+    "1-315-724-4022",
+    "1-800-732-9194",
+    "1-302-738-5719",
+    "1-877-366-1121",
+    "1-800-669-6607",
+    "1-800-934-5626",
+    "1-800-688-6086"
+   ],
+   "source": "https://www.bankofamerica.com/customer-service/contact-us/privacy-security/",
+   "domain": "bankofamerica.com"
+  },
+  {
+   "id": "chase",
+   "name": "Chase",
+   "aliases": [
+    "chase bank",
+    "jpmorgan chase",
+    "chase customer service",
+    "chase fraud",
+    "chase"
+   ],
+   "numbers": [
+    "1-800-432-3117",
+    "1-800-935-9935",
+    "1-800-336-6675",
+    "1-800-848-9136",
+    "1-800-392-5749",
+    "1-877-469-0110",
+    "1-318-340-3308"
+   ],
+   "source": "https://www.chase.com/digital/customer-service",
+   "domain": "chase.com"
+  },
+  {
+   "id": "wells",
+   "name": "Wells Fargo",
+   "aliases": [
+    "wells fargo"
+   ],
+   "numbers": [
+    "1-800-869-3557",
+    "1-800-742-4932",
+    "1-800-556-0605",
+    "1-800-956-4442",
+    "1-855-872-2932",
+    "1-800-642-4720",
+    "1-925-825-7600",
+    "1-877-805-7744",
+    "1-800-967-9521",
+    "1-877-517-1358",
+    "1-866-234-8271",
+    "1-877-937-9357",
+    "1-866-936-7272",
+    "1-866-439-3557",
+    "1-800-289-8004",
+    "1-877-526-6332",
+    "1-800-946-2626",
+    "1-877-269-6056",
+    "1-866-281-7436",
+    "1-866-243-0931",
+    "1-800-872-3377",
+    "1-877-573-7997",
+    "1-855-283-5565",
+    "1-855-283-5567",
+    "1-877-493-4727",
+    "1-800-352-3705",
+    "1-888-715-0380",
+    "1-866-552-3312"
+   ],
+   "source": "https://www.wellsfargo.com/help/contact-us/",
+   "domain": "wellsfargo.com"
+  },
+  {
+   "id": "capitalone",
+   "name": "Capital One",
+   "aliases": [
+    "capital one"
+   ],
+   "numbers": [
+    "1-877-383-4802",
+    "1-800-227-4825",
+    "1-804-934-2001",
+    "1-866-750-0873"
+   ],
+   "source": "https://www.capitalone.com/help-center/contact-us/",
+   "domain": "capitalone.com"
+  },
+  {
+   "id": "apple",
+   "name": "Apple Support",
+   "aliases": [
+    "apple support",
+    "apple customer service",
+    "applecare"
+   ],
+   "numbers": [
+    "1-800-275-2273",
+    "0800 107 6285",
+    "1-800-263-3394",
+    "1300 321 456"
+   ],
+   "source": "https://support.apple.com/en-us/106932",
+   "domain": "apple.com"
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft",
+   "aliases": [
+    "microsoft support",
+    "microsoft customer service",
+    "microsoft"
+   ],
+   "numbers": [
+    "1-800-642-7676"
+   ],
+   "source": "https://www.microsoft.com/en-us/store/b/business-sales-and-support",
+   "domain": "microsoft.com"
+  },
+  {
+   "id": "bestbuy",
+   "name": "Best Buy and Geek Squad",
+   "aliases": [
+    "best buy",
+    "geek squad"
+   ],
+   "numbers": [
+    "1-888-237-8289"
+   ],
+   "source": "https://www.bestbuy.com/contact-us",
+   "domain": "bestbuy.com"
+  },
+  {
+   "id": "skylark",
+   "name": "Skylark Airways",
+   "aliases": [
+    "skylark airways"
+   ],
+   "numbers": [
+    "(800) 555-0123"
+   ],
+   "source": "/madeup/skylark",
+   "domain": "skylark.example",
+   "madeup": true
+  },
+  {
+   "id": "harbour",
+   "name": "Harbour National Bank",
+   "aliases": [
+    "harbour national bank"
+   ],
+   "numbers": [
+    "(800) 555-0155"
+   ],
+   "source": "/madeup/harbour",
+   "domain": "harbour.example",
+   "madeup": true
+  },
+  {
+   "id": "tripnest",
+   "name": "Tripnest",
+   "aliases": [
+    "tripnest"
+   ],
+   "numbers": [
+    "(800) 555-0188"
+   ],
+   "source": "/madeup/tripnest",
+   "domain": "tripnest.example",
+   "madeup": true
+  }
+ ]
+}
