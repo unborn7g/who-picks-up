@@ -28,7 +28,7 @@ globalThis.WPU_STATIC = { cases: ${r('public/cases.json', 'utf8')}, book: ${JSON
       const index = prepare({ ...this.book, posing: await seenAs([key]) }), v = checkCompany(key, c ? index.byId.get(c.id) : null, index), shown = nice(key);
       return wrap([{ ...v, value: key, shown: v.verdict === 'poses' ? mask(shown) : shown, times: 1, line: null }], { kind: 'Number', title: v.verdict === 'poses' ? mask(shown) : shown, note: t.trim() && !c ? 'This copy only knows the companies in its book.' : null });
     }
-    throw new Error(${JSON.stringify(live ? 'This copy stays up all the time, but it can’t open links or files. Use the live one for that: ' + live.replace('https://', '') : 'This preview can’t open links or files yet. Try the card, some text, or the made-up school page below.')});
+    throw new Error(${JSON.stringify(live ? 'This copy stays up all the time, but it can’t open links or files. Use the live one for that: ' + live.replace('https://', '') : 'This preview can’t open links or files yet. Try a number, some text, or the made-up school page below.')});
   } };`;
 const font = r('public/fonts/schibsted-grotesk-latin-wght-normal.woff2').toString('base64');
 const css = r('public/style.css', 'utf8').replace('/fonts/schibsted-grotesk-latin-wght-normal.woff2', `data:font/woff2;base64,${font}`);
@@ -36,5 +36,5 @@ const safe = s => s.replace(/<\/script/gi, '<\\/script');
 const html = r('public/index.html', 'utf8')
   .replace(/<link rel="preload".*\n/, '').replace('<link rel="stylesheet" href="/style.css">', () => `<style>${css}</style>`)
   .replace('href="/icon.svg"', () => `href="data:image/svg+xml,${encodeURIComponent(r('public/icon.svg', 'utf8'))}"`).replace(/href="\/#/g, 'href="#').replace('href="/"', 'href="#main"')
-  .replace('<script type="module" src="/app.js"></script>', () => `<script type="module">${safe(js + stat + '\n' + strip(r('public/app.js', 'utf8')))}</script>`);
+  .replace('<script type="module" src="/app.js"></script>', () => `<script>(async () => {${safe(js + stat + '\n' + strip(r('public/app.js', 'utf8')))}\n})();</script>`);
 mkdirSync('docs', { recursive: true }); writeFileSync('docs/index.html', html); console.log(html.length);

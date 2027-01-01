@@ -235,7 +235,7 @@ footer{background:var(--ink);color:#DCE4F8;padding:40px 0 48px;font-size:16px}fo
     <p>Who Picks Up never calls or texts a number. It compares what’s printed with what the company or helpline prints itself. “Not on its own page” doesn’t prove a number is a scam, so check on the company’s site or app before you call.</p>
   </div>
 </footer>
-<script type="module">const { findNumbers, normal, distance, tidy } = (() => {
+<script>(async () => {const { findNumbers, normal, distance, tidy } = (() => {
 // Finds phone numbers and text codes in a line of text.
 // Plain rules only. No AI decides whether a number is right.
 
@@ -655,7 +655,7 @@ globalThis.WPU_STATIC = { cases: [
       const index = prepare({ ...this.book, posing: await seenAs([key]) }), v = checkCompany(key, c ? index.byId.get(c.id) : null, index), shown = nice(key);
       return wrap([{ ...v, value: key, shown: v.verdict === 'poses' ? mask(shown) : shown, times: 1, line: null }], { kind: 'Number', title: v.verdict === 'poses' ? mask(shown) : shown, note: t.trim() && !c ? 'This copy only knows the companies in its book.' : null });
     }
-    throw new Error("This preview can’t open links or files yet. Try the card, some text, or the made-up school page below.");
+    throw new Error("This preview can’t open links or files yet. Try a number, some text, or the made-up school page below.");
   } };
 
 
@@ -879,6 +879,7 @@ book = await api('/api/book'); index = prepare(book); drawBook(); if (mode === '
 const m = !STATIC && /^\/(r|w)\/([A-Za-z0-9]+)$/.exec(location.pathname);
 if (m) api(`/api/${m[1] === 'r' ? 'report' : 'watch'}/${m[2]}`).then(m[1] === 'r' ? drawResult : drawWatch).catch(e => say(e.message, true));
 addEventListener('popstate', () => location.reload());
-</script>
+
+})();</script>
 </body>
 </html>
