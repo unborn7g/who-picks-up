@@ -47,7 +47,12 @@
    ],
    "numbers": [],
    "source": "https://www.united.com/en/us/fly/help/contact-reservations.html",
-   "domain": "united.com"
+   "domain": "united.com",
+   "show": {
+    "value": "1-800-421-4655",
+    "say": "That’s its MileagePlus line.",
+    "source": "https://www.united.com/en/us/fly/mileageplus/mileageplus-service-center.html"
+   }
   },
   {
    "id": "american",
@@ -101,9 +106,15 @@
    "aliases": [
     "breeze airways"
    ],
-   "numbers": [],
-   "source": "https://www.flybreeze.com/support",
-   "domain": "flybreeze.com"
+   "numbers": [
+    "1-501-273-3931"
+   ],
+   "source": "https://www.flybreeze.com/support?a=Contact-Support---id--8PUFhDWYSySIZDc9nJq_ng",
+   "domain": "flybreeze.com",
+   "show": {
+    "value": "1-501-273-3931",
+    "say": "Breeze says to text it, because calls won’t reach a person."
+   }
   },
   {
    "id": "jetblue",
@@ -167,7 +178,8 @@
    ],
    "numbers": [],
    "source": "https://www.copaair.com/en-us/customer-service/call-center/",
-   "domain": "copaair.com"
+   "domain": "copaair.com",
+   "unread": true
   },
   {
    "id": "cathay",
@@ -177,7 +189,12 @@
    ],
    "numbers": [],
    "source": "https://www.cathaypacific.com/cx/en_US/contact-us.html",
-   "domain": "cathaypacific.com"
+   "domain": "cathaypacific.com",
+   "show": {
+    "value": "1-833-933-2244",
+    "say": "That’s its line for the United States.",
+    "source": "https://www.cathaypacific.com/cx/en_US/contact-us.html"
+   }
   },
   {
    "id": "volaris",
@@ -212,7 +229,8 @@
    ],
    "numbers": [],
    "source": "https://www.priceline.com/customer-self-service/help/airline-contacts",
-   "domain": "priceline.com"
+   "domain": "priceline.com",
+   "unread": true
   },
   {
    "id": "booking",
@@ -233,7 +251,8 @@
    ],
    "numbers": [],
    "source": "https://www.justfly.com/",
-   "domain": "justfly.com"
+   "domain": "justfly.com",
+   "unread": true
   },
   {
    "id": "airbnb",

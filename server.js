@@ -10,11 +10,14 @@ import { textToLines } from './src/html.js';
 import { canSearch, findSearch } from './src/search.js';
 import { checkBook, checkWatched } from './src/nightly.js';
 import { connected, findGateway } from './src/github.js';
+import { checkBox, boxCounts } from './src/box.js';
+import { gateway } from './src/gateway.js';
+import { canHear } from './src/voice.js';
 import * as store from './src/store.js';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 const PORT = process.env.PORT || 8080;
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8', '.mp4': 'video/mp4' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8', '.mp4': 'video/mp4', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };
 const CSP = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
 
 // --- limits, so one visitor can't use up the machine for everyone ---
@@ -64,7 +67,7 @@ function nightShift() {
   if (night.running) return;
   night.log = [];
   const log = line => { night.log.push(line); for (const l of night.listeners) l(line); };
-  night.running = checkBook(log).then(async n => { await checkWatched(log); log(`done ${n.ok} ${n.total}`); }).catch(e => log('done 0 0 ' + e.message)).finally(() => { night.running = null; });
+  night.running = checkBook(log).then(async n => { await checkWatched(log); await checkBox(log).catch(e => log('box     ' + e.message)); log(`done ${n.ok} ${n.total}`); }).catch(e => log('done 0 0 ' + e.message)).finally(() => { night.running = null; });
 }
 
 const routes = {
@@ -101,7 +104,7 @@ const routes = {
     send(res, 200, w);
   },
   'GET /api/book': async (req, res) => send(res, 200, store.book()),
-  'GET /api/status': async (req, res) => send(res, 200, { night: store.book().night, watching: store.list('watch').length, reports: store.list('reports').length, github: connected(), search: canSearch(), live: true }),
+  'GET /api/status': async (req, res) => send(res, 200, { night: store.book().night, watching: store.list('watch').length, reports: store.list('reports').length, github: connected(), box: !!(await gateway('box')) && (boxCounts() || { files: 0 }), voice: await canHear(), search: canSearch(), live: true }),
   'GET /api/night': async (req, res) => {
     const last = store.load('night.json', {}).at;
     const fresh = last && Date.now() - Date.parse(last) < 10 * 60e3;
@@ -138,7 +141,7 @@ const server = http.createServer(async (req, res) => {
     if (!file.startsWith(HERE)) return send(res, 404, 'Not found', 'text/plain');
     const s = await stat(file).catch(() => null);
     if (!s?.isFile()) return send(res, 404, 'Not found', 'text/plain');
-    send(res, 200, await readFile(file), TYPES[extname(file)] || 'application/octet-stream', extname(file) === '.woff2' ? { 'cache-control': 'public, max-age=31536000' } : {});
+    send(res, 200, await readFile(file), TYPES[extname(file)] || 'application/octet-stream', ['.woff2', '.webp'].includes(extname(file)) ? { 'cache-control': 'public, max-age=31536000' } : {});
   } catch (e) {
     if (res.headersSent) return res.end();
     if (!(e instanceof FriendlyError)) console.error(new Date().toISOString(), path, e);

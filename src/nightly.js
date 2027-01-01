@@ -1,6 +1,7 @@
-// The night shift. Two jobs:
+// The night shift. Three jobs:
 //  1. Re-read every official helpline page and confirm the number in our book is still printed there.
 //  2. Re-check every watched page, and open, update or close its GitHub issue.
+//  3. Read whatever is new in the Box print folder, and leave a note beside it. Skipped when Box isn't connected.
 import { open } from './fetch.js';
 import { read } from './read.js';
 import { tally } from './check.js';
@@ -8,6 +9,7 @@ import { examine } from './examine.js';
 import { findNumbers, normal } from './phone.js';
 import * as store from './store.js';
 import { syncIssue } from './github.js';
+import { checkBox } from './box.js';
 
 const CLOSED = /no longer (operating|available|running|in operation)|has (now )?closed|been discontinued/i;
 
@@ -81,4 +83,5 @@ if (process.argv[1]?.endsWith('nightly.js')) {
   const n = await checkBook();
   console.log(`Book: ${n.ok} of ${n.total} official pages still show their number.`);
   await checkWatched();
+  await checkBox(console.log).catch(e => console.log('box     ' + e.message));
 }
