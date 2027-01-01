@@ -13,7 +13,7 @@
 
 You can also hand it a number yourself. It looks for it on the company's own page, and remembers every company that number has said it was. Crisis helplines on school pages and ID cards go through the same check.
 
-_The live page and the video are being added today._
+**[Open the live page](https://unborn7g.github.io/who-picks-up/)** and press **Judges: 60-second test**. _The video is being added today._
 
 Made for Fly.io Hack-mas.
 
