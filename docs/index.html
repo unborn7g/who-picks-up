@@ -180,8 +180,8 @@ button.d{width:34px;height:46px;border-radius:11px;background:#FFE3E8;font-weigh
 .plate{position:absolute;right:0;bottom:8%;padding:18px 26px 20px;border-radius:26px;background:#ffbecc1f;box-shadow:inset 0 0 0 1.5px #ffbecc55;transition:background .7s ease,color .7s ease}.plate p{font-weight:600;font-size:17px}.plate .n{font-weight:800;font-stretch:84%;font-size:clamp(28px,3vw,44px);line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .plate.bad{background:var(--red);color:#fff}.plate.ok{background:var(--mint);color:#04351D}
 .fctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.fctl button{min-height:52px;padding:0 22px;border-radius:17px;background:#ffbecc24;color:#FFEDEA;font-weight:700;font-size:18px;transition:background .2s}.fctl button:hover{background:#ffbecc3d}.fsay{flex:1;min-width:280px;margin-left:12px!important;color:#FFBECC;font-weight:600}
-/* judges */
-#judges{background:var(--pink);padding:120px 0}#judges h2{font-size:clamp(42px,5vw,82px)}#judges .small{margin-top:16px;min-height:26px;font-size:17px;font-weight:600}
+/* the 60-second test */
+#test60{background:var(--pink);padding:120px 0}#test60 h2{font-size:clamp(42px,5vw,82px)}#test60 .small{margin-top:16px;min-height:26px;font-size:17px;font-weight:600}
 .tests li{display:grid;grid-template-columns:40px 1fr auto;gap:4px 16px;padding:20px 0;border-top:2px solid #4b041026;align-items:start;min-height:92px}.tests li:last-child{border-bottom:2px solid #4b041026}.tests b{font-size:22px;font-weight:800;font-stretch:88%;line-height:1.2;display:block}.tests p{font-size:17px;line-height:1.4;margin-top:3px}.tests .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px}
 .tests .m{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 3px #4b041040;display:grid;place-items:center;color:#fff}.tests .on .m{box-shadow:inset 0 0 0 3px var(--red)}.tests .on .m::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--red);animation:bl 1s ease-in-out infinite alternate}@keyframes bl{to{opacity:.35}}.tests .ok .m{background:var(--green);box-shadow:none}.tests .no .m{background:var(--red);box-shadow:none}.tests .m svg{width:18px;height:18px}.tests a{font-weight:700}
 .why4{margin-top:96px}.why4 h3{font-size:30px;font-weight:800;font-stretch:88%;margin-bottom:22px}.why4 dl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 40px}.why4 dt{font-weight:800;font-size:20px;margin-bottom:6px}.why4 dd{font-size:17px;line-height:1.45}
@@ -189,7 +189,7 @@ footer{background:var(--wine);color:#FFEDEAd9;padding:52px 0 64px}footer p{max-w
 @media(max-width:1100px){.why4 dl{grid-template-columns:1fr 1fr}#own{width:min(300px,calc(34vw - 96px))}}
 @media(max-width:800px){
  .wrap{padding:0 22px}.two,.item,.tens{grid-template-columns:minmax(0,1fr)}.fix{grid-column:1}#cases li{grid-template-columns:1fr}.why4 dl{grid-template-columns:1fr}
- h2,#nt h2,#sb h2{font-size:13.4vw}#helplines h2,#judges h2{font-size:11.6vw}#helplines,#happened,#judges{padding:76px 0}.result{padding:56px 0 64px}
+ h2,#nt h2,#sb h2{font-size:13.4vw}#helplines h2,#test60 h2{font-size:11.6vw}#helplines,#happened,#test60{padding:76px 0}.result{padding:56px 0 64px}
  #l1 .copy{padding-bottom:28px}#l1 .row1{flex-direction:column}#l1 .modes button{padding:0 12px;font-size:16px}#l1 .modes{margin-left:-8px;max-width:calc(100% + 16px);gap:0}
  #l1 .drop{flex-direction:column;align-items:stretch;padding:14px 12px 10px}#l1 .drop .pickb{justify-content:center}#l1 .row1 input{font-size:21px}
  #l1 .acts{flex-direction:column;align-items:stretch}#l1 .acts button,#l1 .acts a{justify-content:center}.rest li{grid-template-columns:1fr auto;gap:2px 14px}.rest li span:nth-child(3){grid-column:1/-1;opacity:.8;font-size:16px}
@@ -203,13 +203,14 @@ footer{background:var(--wine);color:#FFEDEAd9;padding:52px 0 64px}footer p{max-w
 .nb{white-space:nowrap}.btn{white-space:nowrap;flex:none}#l1.done .ans{margin-bottom:.1em}.result{position:relative;z-index:5;margin-top:-18px}
 @media(max-width:800px){.sky{margin-bottom:14px}}
 
-/* the judges' test sits right under the first screen; the cord hangs down between its two columns */
-#judges .two{grid-template-columns:minmax(0,40fr) minmax(0,37fr);gap:56px 23%;align-items:start}#judges{padding:130px 0 120px}#ysp{background:var(--pink);padding:110px 0}#ysp .why4{margin-top:0}
+/* the test sits right under the first screen; the cord hangs down between its two columns */
+#test60 .two{grid-template-columns:minmax(0,40fr) minmax(0,37fr);gap:56px 23%;align-items:start}#test60{padding:130px 0 120px}#ysp{background:var(--pink);padding:110px 0}#ysp .why4{margin-top:0}
 #l1 .bar .jb{display:inline-flex;align-items:center;height:44px;padding:0 20px;margin-left:30px;border-radius:15px;background:var(--ink);color:#FFEDEA;font-weight:700;font-size:17px;white-space:nowrap;transition:background .2s,transform .15s}#l1 .bar .jb:hover{background:#6B0A1B}#l1 .bar .jb:active{transform:scale(.97)}#l1.done .bar .jb{background:#fff;color:#A80816}#l1.done.ok .bar .jb{background:#04351D;color:#DDFBE8}#l1.done.no .bar .jb{background:var(--ink);color:#FFEDEA}
 @media(max-width:1060px){#l1 .bar nav{display:none}}
-@media(max-width:800px){#judges .two{grid-template-columns:minmax(0,1fr)}#judges,#ysp{padding:76px 0}#l1 .bar{flex-direction:column;align-items:flex-start;gap:14px}#l1 .bar .jb{margin-left:0}#tip{top:126px}#l1.done .bar .jb{display:none}}
+@media(max-width:800px){#test60 .two{grid-template-columns:minmax(0,1fr)}#test60,#ysp{padding:76px 0}#l1 .bar{flex-direction:column;align-items:flex-start;gap:14px}#l1 .bar .jb{margin-left:0}#tip{top:126px}#l1.done .bar .jb{display:none}}
 
-@media(min-width:801px) and (max-width:1439px){#judges .tests li{grid-template-columns:32px 1fr auto;gap:4px 12px}#judges .tests b{font-size:20px}#judges .tests p{font-size:16px}#judges .tests .t{font-size:15px;line-height:24px}}
+@media(min-width:801px) and (max-width:1439px){#test60 .tests li{grid-template-columns:32px 1fr auto;gap:4px 12px}#test60 .tests b{font-size:20px}#test60 .tests p{font-size:16px}#test60 .tests .t{font-size:15px;line-height:24px}}
+#ysp #parts{margin-top:72px}
 </style>
 </head>
 <body>
@@ -219,7 +220,7 @@ footer{background:var(--wine);color:#FFEDEAd9;padding:52px 0 64px}footer p{max-w
 <main id="main">
 <section class="look" id="l1" aria-label="Check a phone number">
   <header class="bar"><a class="brand" href="#main"><svg class="ph" aria-hidden="true"><use href="#p"/></svg>Who Picks Up</a>
-    <nav aria-label="Sections"><a href="#nt">The night shift</a><a href="#helplines">School helplines</a><a href="#happened">Wrong calls</a></nav><a class="jb" id="jb" href="#judges">Judges: 60-second test</a></header>
+    <nav aria-label="Sections"><a href="#nt">The night shift</a><a href="#helplines">School helplines</a><a href="#happened">Wrong calls</a></nav><a class="jb" id="jb" href="#test60">60-second test</a></header>
   <div class="stage" role="button" tabindex="0" aria-label="A red telephone. Press to make it ring, or use the arrow keys to turn it."><img class="s" src="phone/shadow.webp" alt="" draggable="false"><div class="wv"><i></i><i></i><i></i></div><canvas id="gc" width="1000" height="1000"></canvas><canvas id="rd" width="1000" height="1000"></canvas></div>
   <p id="tip">Tap the phone, or drag to turn it</p>
   <div class="copy">
@@ -238,9 +239,9 @@ footer{background:var(--wine);color:#FFEDEAd9;padding:52px 0 64px}footer p{max-w
 
 <section id="result" class="result" hidden aria-label="Every number we found"></section>
 
-<section id="judges" aria-labelledby="jh">
+<section id="test60" aria-labelledby="jh">
   <div class="wrap two">
-    <div><h2 id="jh">For judges:<br>one press,<br>60 seconds.</h2>
+    <div><h2 id="jh">Don’t trust it.<br>Test it in<br>60 seconds.</h2>
       <p class="body">The agent takes a real company’s number, breaks one digit at random and checks itself. Then it reads a planted file and a school’s help page. Press it twice and you’ll get a different number.</p>
       <button class="btn" id="test" type="button">Start the 60-second test</button><p class="small" id="testmsg" role="status"></p></div>
     <ol class="tests" id="tests"></ol>
@@ -308,6 +309,13 @@ footer{background:var(--wine);color:#FFEDEAd9;padding:52px 0 64px}footer p{max-w
       <div><dt>It opens strangers’ files</dt><dd>Planted PDFs are read inside a computer that holds nothing else and can be rolled back.</dd></div>
       <div><dt>It sleeps</dt><dd>It works for a few minutes a shift, and wakes when someone checks a number.</dd></div>
       <div><dt>It acts</dt><dd>Through the GitHub connector it opens an issue with the exact fix for a page it watches, and closes it once the page is right.</dd></div>
+    </dl>
+    <h3 id="parts">Who does what</h3>
+    <dl>
+      <div><dt>Fly.io Sprite</dt><dd>Its own computer. It sleeps there between shifts, and everything it has learned is still there when it wakes.</dd></div>
+      <div><dt>GitHub</dt><dd>Where it reports. Each wrong number on a page it watches gets an issue with the right one in it.</dd></div>
+      <div><dt>Box</dt><dd>Where files come in. Drop an ID card or a poster in one folder before it’s printed. It checks every number and leaves a note beside the file.</dd></div>
+      <div><dt>Deepgram</dt><dd>Its ears. It turns a voicemail into text, so the number you were told to call gets checked like any other.</dd></div>
     </dl>
   </div>
 </section>
@@ -837,10 +845,10 @@ const sb=$('#sb'),cb=$('#cb'),bx=cb.getContext('2d'),jk=new Image();jk.onload=()
 const NM=['United','Delta','Southwest','British Airways','Frontier','Breeze','Copa','Cathay Pacific','Iberia','Expedia','Priceline','JustFly'],PAL=[['#E8212B','#7D0712'],['#FFF1E4','#B98A80'],['#FF8FA6','#A83A52'],['#FF5B4D','#9A1F1B'],['#FFC6D0','#B5697A'],['#B8142C','#56050F']];
 const co=NM.map((n,i)=>{const b=document.createElement('button');b.type='button';b.className='co';b.innerHTML=`<span>${n}</span><small></small>`;b.setAttribute('aria-pressed','false');sb.append(b);return b});
 let seen=calm?1:0,G=null,hot=-1,bdirty=1,grow=calm?1:0,gT=0,lT=0,bpr=1,src=$('#src');const sway=NM.map(()=>({x:0,y:0,vx:0,vy:0})),glow=NM.map(()=>0),gv=NM.map(()=>0),pulse=NM.map(()=>0);let near_=-1;
-// the judges' test keeps both its columns clear of the cord, wherever the phone hangs at this window size
-function clear_(){const t=$('#judges .two'),q=t.style;q.cssText='';if(small())return;const W=sb.offsetWidth,x=Math.min(W*.66,st.offsetLeft+SW()*.297+46),r=SW()*.0378,l=t.offsetLeft+parseFloat(getComputedStyle(t).paddingLeft);
+// the 60-second test keeps both its columns clear of the cord, wherever the phone hangs at this window size
+function clear_(){const t=$('#test60 .two'),q=t.style;q.cssText='';if(small())return;const W=sb.offsetWidth,x=Math.min(W*.66,st.offsetLeft+SW()*.297+46),r=SW()*.0378,l=t.offsetLeft+parseFloat(getComputedStyle(t).paddingLeft);
  if(x<460){q.paddingLeft=Math.max(22,x+64)+'px';q.gridTemplateColumns='minmax(0,1fr)'}else{const c=x-2*r-96-l;q.gridTemplateColumns=c+'px minmax(0,1fr)';q.columnGap=x+64-l-c+'px'}}
-function lay(){clear_();const W=sb.offsetWidth,T=sb.offsetTop,H=sb.offsetHeight,m=small(),L0=L.offsetTop+L.offsetHeight,rs=$('#result'),far=rs&&!rs.hidden,up=m?0:far?$('#judges').offsetHeight+30:T-L0+240;bpr=Math.min(devicePixelRatio||1,2);cb.style.top=T-up+'px';cb.style.width=W+'px';cb.style.height=H+up+'px';cb.width=W*bpr;cb.height=(H+up)*bpr;
+function lay(){clear_();const W=sb.offsetWidth,T=sb.offsetTop,H=sb.offsetHeight,m=small(),L0=L.offsetTop+L.offsetHeight,rs=$('#result'),far=rs&&!rs.hidden,up=m?0:far?$('#test60').offsetHeight+30:T-L0+240;bpr=Math.min(devicePixelRatio||1,2);cb.style.top=T-up+'px';cb.style.width=W+'px';cb.style.height=H+up+'px';cb.width=W*bpr;cb.height=(H+up)*bpr;
  const rest=st.offsetLeft+SW()*.297,S=m?[64,440]:[Math.min(W*.66,rest+46),270],J=NM.map((_,i)=>m?[178,540+i*52]:[W*((i%2?.144:.065)+.158*(i>>1)),i%2?826:622]);
  G={W,H,up,m,S,J,w:m?8:13,js:m?40:92,ss:m?84:150};
  J.forEach((p,i)=>{co[i].style.left=p[0]+(m?26:0)+'px';co[i].style.top=p[1]+(m?0:44)+'px'});src.style.left=S[0]+(m?46:88)+'px';src.style.top=S[1]-34+'px';bdirty=1;wake()}
@@ -1254,9 +1262,9 @@ $('#test').addEventListener('click', async () => {
   $('#testmsg').textContent = `${pass} of ${TESTS.length} passed in ${Math.round((performance.now() - t0) / 1000)} seconds.`; b.disabled = false; b.textContent = 'Run it again';
 });
 
-// The button on the first screen takes a judge straight into the test and starts it.
+// The button on the first screen takes you straight into the test and starts it.
 $('#jb').addEventListener('click', e => {
-  e.preventDefault(); $('#judges').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  e.preventDefault(); $('#test60').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   setTimeout(() => { const b = $('#test'); if (!b.disabled) b.click(); b.focus({ preventScroll: true }); }, calm ? 0 : 700);
 });
 

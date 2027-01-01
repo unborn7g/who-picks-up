@@ -13,13 +13,13 @@
 
 You can also hand it a number yourself. It looks for it on the company's own page, and remembers every company that number has said it was. Crisis helplines on school pages and ID cards go through the same check.
 
-**[Open the live page](https://unborn7g.github.io/who-picks-up/)** and press **Judges: 60-second test**. _The video is being added today._
+**[Open the live page](https://unborn7g.github.io/who-picks-up/)** and press **60-second test**. _The video is being added today._
 
-Made for Fly.io Hack-mas.
+Built during Fly.io Hack-mas, December 2026.
 
-## For judges: one press, 60 seconds
+## Test it in 60 seconds
 
-Open the page and press **Judges: 60-second test** at the top. No sign-up. The agent tests itself in front of you:
+Open the page and press **60-second test** at the top. No sign-up. The agent tests itself in front of you:
 
 | It does this | So you can see that |
 | --- | --- |
@@ -61,14 +61,21 @@ No AI guesses a phone number. Plain rules decide, and every rule has a test (`np
 
 ## The night shift
 
-On each shift the Sprite wakes, opens the 58 official pages behind the numbers in its book, and confirms each number is still printed there (`src/nightly.js`). It never changes the book by itself. For a page it watches, it opens a GitHub issue with the exact fix and closes it once the page is right (`src/github.js`). Then it goes back to sleep. Everything it does gets a line and a time, and the page shows that log as it was written. A page that a visitor asks it to watch stays private: its address never goes into the log.
+On each shift the Sprite wakes, opens the 58 official pages behind the numbers in its book, and confirms each number is still printed there (`src/nightly.js`). It never changes the book by itself. For a page it watches, it opens a GitHub issue with the exact fix and closes it once the page is right (`src/github.js`). Then it goes back to sleep. It can wake itself every night with the timer in the [set-up steps](#put-your-own-on-the-line); our own copy has that timer off for now, to save Fly.io credit. Everything it does gets a line and a time, and the page shows that log as it was written. A page that a visitor asks it to watch stays private: its address never goes into the log.
 
-## Why a Sprite picks up
+## Who does what
+
+- **Fly.io Sprite: its own computer.** It sleeps there between shifts, and everything it has learned is still there when it wakes.
+- **GitHub: where it reports.** Each wrong number on a page it watches gets an issue with the right one in it, and the issue closes once the page is fixed (`src/github.js`).
+- **Box: where files come in.** Drop an ID card or a poster in one folder before it's printed. It checks every number and leaves a note beside the file (`src/box.js`).
+- **Deepgram: its ears.** It turns a voicemail into text, so the number you were told to call gets checked like any other (`src/voice.js`).
+
+## Why this has to live on a Sprite
 
 - **Memory that survives sleep.** Catching one number as twelve companies means remembering the first eleven.
 - **A safe place to open a stranger's file.** It holds nothing else, can be rolled back to a checkpoint, and a stranger's link can't reach its own network (`src/fetch.js`).
 - **Awake for minutes, asleep for hours.**
-- **No keys inside.** GitHub, and Tavily if you add it for web search (`src/search.js`), sign in through Fly.io's connectors. The code refuses to touch any repository but the one named in `package.json`.
+- **No keys inside.** GitHub, Box, Deepgram, and Tavily if you add it for web search (`src/search.js`), sign in through Fly.io's connectors. The code refuses to touch any repository but the one named in `package.json`.
 
 ## What it won't say
 
@@ -84,7 +91,7 @@ Inside a new Sprite:
 curl -fsSL https://raw.githubusercontent.com/unborn7g/who-picks-up/main/setup.sh | bash
 ```
 
-It fetches the code, runs the tests, starts the page and works a first night shift. Then connect GitHub (and Tavily, if you want web search) in the Fly.io dashboard under **Connectors** and give this Sprite access. It finds both by itself.
+It fetches the code, runs the tests, starts the page and works a first night shift. Then connect GitHub, Box and Deepgram (and Tavily, if you want web search) in the Fly.io dashboard under **Connectors** and give this Sprite access. It finds them by itself, and runs without any you leave out.
 
 A Sprite's address is private until you open it up. These two are set from outside, with Fly.io's own `fly` command, and the script prints them with your paths filled in:
 

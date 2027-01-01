@@ -17,7 +17,7 @@
 <main id="main">
 <section class="look" id="l1" aria-label="Check a phone number">
   <header class="bar"><a class="brand" href="/"><svg class="ph" aria-hidden="true"><use href="#p"/></svg>Who Picks Up</a>
-    <nav aria-label="Sections"><a href="#nt">The night shift</a><a href="#helplines">School helplines</a><a href="#happened">Wrong calls</a></nav><a class="jb" id="jb" href="#judges">Judges: 60-second test</a></header>
+    <nav aria-label="Sections"><a href="#nt">The night shift</a><a href="#helplines">School helplines</a><a href="#happened">Wrong calls</a></nav><a class="jb" id="jb" href="#test60">60-second test</a></header>
   <div class="stage" role="button" tabindex="0" aria-label="A red telephone. Press to make it ring, or use the arrow keys to turn it."><img class="s" src="/phone/shadow.webp" alt="" draggable="false"><div class="wv"><i></i><i></i><i></i></div><canvas id="gc" width="1000" height="1000"></canvas><canvas id="rd" width="1000" height="1000"></canvas></div>
   <p id="tip">Tap the phone, or drag to turn it</p>
   <div class="copy">
@@ -36,9 +36,9 @@
 
 <section id="result" class="result" hidden aria-label="Every number we found"></section>
 
-<section id="judges" aria-labelledby="jh">
+<section id="test60" aria-labelledby="jh">
   <div class="wrap two">
-    <div><h2 id="jh">For judges:<br>one press,<br>60 seconds.</h2>
+    <div><h2 id="jh">Don’t trust it.<br>Test it in<br>60 seconds.</h2>
       <p class="body">The agent takes a real company’s number, breaks one digit at random and checks itself. Then it reads a planted file and a school’s help page. Press it twice and you’ll get a different number.</p>
       <button class="btn" id="test" type="button">Start the 60-second test</button><p class="small" id="testmsg" role="status"></p></div>
     <ol class="tests" id="tests"></ol>
@@ -106,6 +106,13 @@
       <div><dt>It opens strangers’ files</dt><dd>Planted PDFs are read inside a computer that holds nothing else and can be rolled back.</dd></div>
       <div><dt>It sleeps</dt><dd>It works for a few minutes a shift, and wakes when someone checks a number.</dd></div>
       <div><dt>It acts</dt><dd>Through the GitHub connector it opens an issue with the exact fix for a page it watches, and closes it once the page is right.</dd></div>
+    </dl>
+    <h3 id="parts">Who does what</h3>
+    <dl>
+      <div><dt>Fly.io Sprite</dt><dd>Its own computer. It sleeps there between shifts, and everything it has learned is still there when it wakes.</dd></div>
+      <div><dt>GitHub</dt><dd>Where it reports. Each wrong number on a page it watches gets an issue with the right one in it.</dd></div>
+      <div><dt>Box</dt><dd>Where files come in. Drop an ID card or a poster in one folder before it’s printed. It checks every number and leaves a note beside the file.</dd></div>
+      <div><dt>Deepgram</dt><dd>Its ears. It turns a voicemail into text, so the number you were told to call gets checked like any other.</dd></div>
     </dl>
   </div>
 </section>

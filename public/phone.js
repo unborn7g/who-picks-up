@@ -76,10 +76,10 @@ const sb=$('#sb'),cb=$('#cb'),bx=cb.getContext('2d'),jk=new Image();jk.onload=()
 const NM=['United','Delta','Southwest','British Airways','Frontier','Breeze','Copa','Cathay Pacific','Iberia','Expedia','Priceline','JustFly'],PAL=[['#E8212B','#7D0712'],['#FFF1E4','#B98A80'],['#FF8FA6','#A83A52'],['#FF5B4D','#9A1F1B'],['#FFC6D0','#B5697A'],['#B8142C','#56050F']];
 const co=NM.map((n,i)=>{const b=document.createElement('button');b.type='button';b.className='co';b.innerHTML=`<span>${n}</span><small></small>`;b.setAttribute('aria-pressed','false');sb.append(b);return b});
 let seen=calm?1:0,G=null,hot=-1,bdirty=1,grow=calm?1:0,gT=0,lT=0,bpr=1,src=$('#src');const sway=NM.map(()=>({x:0,y:0,vx:0,vy:0})),glow=NM.map(()=>0),gv=NM.map(()=>0),pulse=NM.map(()=>0);let near_=-1;
-// the judges' test keeps both its columns clear of the cord, wherever the phone hangs at this window size
-function clear_(){const t=$('#judges .two'),q=t.style;q.cssText='';if(small())return;const W=sb.offsetWidth,x=Math.min(W*.66,st.offsetLeft+SW()*.297+46),r=SW()*.0378,l=t.offsetLeft+parseFloat(getComputedStyle(t).paddingLeft);
+// the 60-second test keeps both its columns clear of the cord, wherever the phone hangs at this window size
+function clear_(){const t=$('#test60 .two'),q=t.style;q.cssText='';if(small())return;const W=sb.offsetWidth,x=Math.min(W*.66,st.offsetLeft+SW()*.297+46),r=SW()*.0378,l=t.offsetLeft+parseFloat(getComputedStyle(t).paddingLeft);
  if(x<460){q.paddingLeft=Math.max(22,x+64)+'px';q.gridTemplateColumns='minmax(0,1fr)'}else{const c=x-2*r-96-l;q.gridTemplateColumns=c+'px minmax(0,1fr)';q.columnGap=x+64-l-c+'px'}}
-function lay(){clear_();const W=sb.offsetWidth,T=sb.offsetTop,H=sb.offsetHeight,m=small(),L0=L.offsetTop+L.offsetHeight,rs=$('#result'),far=rs&&!rs.hidden,up=m?0:far?$('#judges').offsetHeight+30:T-L0+240;bpr=Math.min(devicePixelRatio||1,2);cb.style.top=T-up+'px';cb.style.width=W+'px';cb.style.height=H+up+'px';cb.width=W*bpr;cb.height=(H+up)*bpr;
+function lay(){clear_();const W=sb.offsetWidth,T=sb.offsetTop,H=sb.offsetHeight,m=small(),L0=L.offsetTop+L.offsetHeight,rs=$('#result'),far=rs&&!rs.hidden,up=m?0:far?$('#test60').offsetHeight+30:T-L0+240;bpr=Math.min(devicePixelRatio||1,2);cb.style.top=T-up+'px';cb.style.width=W+'px';cb.style.height=H+up+'px';cb.width=W*bpr;cb.height=(H+up)*bpr;
  const rest=st.offsetLeft+SW()*.297,S=m?[64,440]:[Math.min(W*.66,rest+46),270],J=NM.map((_,i)=>m?[178,540+i*52]:[W*((i%2?.144:.065)+.158*(i>>1)),i%2?826:622]);
  G={W,H,up,m,S,J,w:m?8:13,js:m?40:92,ss:m?84:150};
  J.forEach((p,i)=>{co[i].style.left=p[0]+(m?26:0)+'px';co[i].style.top=p[1]+(m?0:44)+'px'});src.style.left=S[0]+(m?46:88)+'px';src.style.top=S[1]-34+'px';bdirty=1;wake()}

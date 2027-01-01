@@ -314,9 +314,9 @@ $('#test').addEventListener('click', async () => {
   $('#testmsg').textContent = `${pass} of ${TESTS.length} passed in ${Math.round((performance.now() - t0) / 1000)} seconds.`; b.disabled = false; b.textContent = 'Run it again';
 });
 
-// The button on the first screen takes a judge straight into the test and starts it.
+// The button on the first screen takes you straight into the test and starts it.
 $('#jb').addEventListener('click', e => {
-  e.preventDefault(); $('#judges').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  e.preventDefault(); $('#test60').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   setTimeout(() => { const b = $('#test'); if (!b.disabled) b.click(); b.focus({ preventScroll: true }); }, calm ? 0 : 700);
 });
 

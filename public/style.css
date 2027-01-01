@@ -171,8 +171,8 @@ button.d{width:34px;height:46px;border-radius:11px;background:#FFE3E8;font-weigh
 .plate{position:absolute;right:0;bottom:8%;padding:18px 26px 20px;border-radius:26px;background:#ffbecc1f;box-shadow:inset 0 0 0 1.5px #ffbecc55;transition:background .7s ease,color .7s ease}.plate p{font-weight:600;font-size:17px}.plate .n{font-weight:800;font-stretch:84%;font-size:clamp(28px,3vw,44px);line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .plate.bad{background:var(--red);color:#fff}.plate.ok{background:var(--mint);color:#04351D}
 .fctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.fctl button{min-height:52px;padding:0 22px;border-radius:17px;background:#ffbecc24;color:#FFEDEA;font-weight:700;font-size:18px;transition:background .2s}.fctl button:hover{background:#ffbecc3d}.fsay{flex:1;min-width:280px;margin-left:12px!important;color:#FFBECC;font-weight:600}
-/* judges */
-#judges{background:var(--pink);padding:120px 0}#judges h2{font-size:clamp(42px,5vw,82px)}#judges .small{margin-top:16px;min-height:26px;font-size:17px;font-weight:600}
+/* the 60-second test */
+#test60{background:var(--pink);padding:120px 0}#test60 h2{font-size:clamp(42px,5vw,82px)}#test60 .small{margin-top:16px;min-height:26px;font-size:17px;font-weight:600}
 .tests li{display:grid;grid-template-columns:40px 1fr auto;gap:4px 16px;padding:20px 0;border-top:2px solid #4b041026;align-items:start;min-height:92px}.tests li:last-child{border-bottom:2px solid #4b041026}.tests b{font-size:22px;font-weight:800;font-stretch:88%;line-height:1.2;display:block}.tests p{font-size:17px;line-height:1.4;margin-top:3px}.tests .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px}
 .tests .m{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 3px #4b041040;display:grid;place-items:center;color:#fff}.tests .on .m{box-shadow:inset 0 0 0 3px var(--red)}.tests .on .m::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--red);animation:bl 1s ease-in-out infinite alternate}@keyframes bl{to{opacity:.35}}.tests .ok .m{background:var(--green);box-shadow:none}.tests .no .m{background:var(--red);box-shadow:none}.tests .m svg{width:18px;height:18px}.tests a{font-weight:700}
 .why4{margin-top:96px}.why4 h3{font-size:30px;font-weight:800;font-stretch:88%;margin-bottom:22px}.why4 dl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 40px}.why4 dt{font-weight:800;font-size:20px;margin-bottom:6px}.why4 dd{font-size:17px;line-height:1.45}
@@ -180,7 +180,7 @@ footer{background:var(--wine);color:#FFEDEAd9;padding:52px 0 64px}footer p{max-w
 @media(max-width:1100px){.why4 dl{grid-template-columns:1fr 1fr}#own{width:min(300px,calc(34vw - 96px))}}
 @media(max-width:800px){
  .wrap{padding:0 22px}.two,.item,.tens{grid-template-columns:minmax(0,1fr)}.fix{grid-column:1}#cases li{grid-template-columns:1fr}.why4 dl{grid-template-columns:1fr}
- h2,#nt h2,#sb h2{font-size:13.4vw}#helplines h2,#judges h2{font-size:11.6vw}#helplines,#happened,#judges{padding:76px 0}.result{padding:56px 0 64px}
+ h2,#nt h2,#sb h2{font-size:13.4vw}#helplines h2,#test60 h2{font-size:11.6vw}#helplines,#happened,#test60{padding:76px 0}.result{padding:56px 0 64px}
  #l1 .copy{padding-bottom:28px}#l1 .row1{flex-direction:column}#l1 .modes button{padding:0 12px;font-size:16px}#l1 .modes{margin-left:-8px;max-width:calc(100% + 16px);gap:0}
  #l1 .drop{flex-direction:column;align-items:stretch;padding:14px 12px 10px}#l1 .drop .pickb{justify-content:center}#l1 .row1 input{font-size:21px}
  #l1 .acts{flex-direction:column;align-items:stretch}#l1 .acts button,#l1 .acts a{justify-content:center}.rest li{grid-template-columns:1fr auto;gap:2px 14px}.rest li span:nth-child(3){grid-column:1/-1;opacity:.8;font-size:16px}
@@ -194,10 +194,11 @@ footer{background:var(--wine);color:#FFEDEAd9;padding:52px 0 64px}footer p{max-w
 .nb{white-space:nowrap}.btn{white-space:nowrap;flex:none}#l1.done .ans{margin-bottom:.1em}.result{position:relative;z-index:5;margin-top:-18px}
 @media(max-width:800px){.sky{margin-bottom:14px}}
 
-/* the judges' test sits right under the first screen; the cord hangs down between its two columns */
-#judges .two{grid-template-columns:minmax(0,40fr) minmax(0,37fr);gap:56px 23%;align-items:start}#judges{padding:130px 0 120px}#ysp{background:var(--pink);padding:110px 0}#ysp .why4{margin-top:0}
+/* the test sits right under the first screen; the cord hangs down between its two columns */
+#test60 .two{grid-template-columns:minmax(0,40fr) minmax(0,37fr);gap:56px 23%;align-items:start}#test60{padding:130px 0 120px}#ysp{background:var(--pink);padding:110px 0}#ysp .why4{margin-top:0}
 #l1 .bar .jb{display:inline-flex;align-items:center;height:44px;padding:0 20px;margin-left:30px;border-radius:15px;background:var(--ink);color:#FFEDEA;font-weight:700;font-size:17px;white-space:nowrap;transition:background .2s,transform .15s}#l1 .bar .jb:hover{background:#6B0A1B}#l1 .bar .jb:active{transform:scale(.97)}#l1.done .bar .jb{background:#fff;color:#A80816}#l1.done.ok .bar .jb{background:#04351D;color:#DDFBE8}#l1.done.no .bar .jb{background:var(--ink);color:#FFEDEA}
 @media(max-width:1060px){#l1 .bar nav{display:none}}
-@media(max-width:800px){#judges .two{grid-template-columns:minmax(0,1fr)}#judges,#ysp{padding:76px 0}#l1 .bar{flex-direction:column;align-items:flex-start;gap:14px}#l1 .bar .jb{margin-left:0}#tip{top:126px}#l1.done .bar .jb{display:none}}
+@media(max-width:800px){#test60 .two{grid-template-columns:minmax(0,1fr)}#test60,#ysp{padding:76px 0}#l1 .bar{flex-direction:column;align-items:flex-start;gap:14px}#l1 .bar .jb{margin-left:0}#tip{top:126px}#l1.done .bar .jb{display:none}}
 
-@media(min-width:801px) and (max-width:1439px){#judges .tests li{grid-template-columns:32px 1fr auto;gap:4px 12px}#judges .tests b{font-size:20px}#judges .tests p{font-size:16px}#judges .tests .t{font-size:15px;line-height:24px}}
+@media(min-width:801px) and (max-width:1439px){#test60 .tests li{grid-template-columns:32px 1fr auto;gap:4px 12px}#test60 .tests b{font-size:20px}#test60 .tests p{font-size:16px}#test60 .tests .t{font-size:15px;line-height:24px}}
+#ysp #parts{margin-top:72px}
