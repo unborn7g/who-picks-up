@@ -6,34 +6,33 @@
 <title>Who Picks Up: check a phone number before you call it</title>
 <meta name="description" content="Is that really the airline’s number? Who Picks Up checks it against the company’s own page, and catches one number posing as many companies. It checks school helplines too.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/radio-canada-big-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the checker</a>
 <header class="top">
-  <a class="brand" href="/">Who Picks Up</a>
-  <nav aria-label="Sections"><a href="/#helplines">School helplines</a><a href="/#happened">It has happened</a><a href="/#book">The night shift</a><a href="/#judges">For judges</a></nav>
+  <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1v3.49c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02z"/></svg>Who Picks Up</a>
+  <nav aria-label="Sections"><a href="/#helplines">School helplines</a><a href="/#happened">Wrong calls</a><a href="/#book">The night shift</a><a href="/#judges">For judges</a></nav>
 </header>
 <main id="main">
   <section class="hero" aria-labelledby="h1">
+    <div class="caller" id="poster">
+      <p class="ps" id="says">says it’s</p>
+      <p class="cn" id="now" aria-hidden="true"><span>Who is this?</span></p>
+      <div class="nums" id="realnum" role="img" aria-label="A phone number that starts with 803 and ends with 10. The rest is hidden."></div>
+      <ul id="names" aria-label="The twelve companies this one number says it is"></ul>
+    </div>
     <div class="ask">
-      <h1 id="h1">Who really picks up when you call that number?</h1>
-      <p class="lead">You look up an airline’s phone number. A thief has hidden theirs in a file on a real school’s website, so it looks honest. Check it here before you call.</p>
+      <div class="askhead">
+        <h1 id="h1">Who really picks up?</h1>
+        <p class="lead">That one number is in twelve files we read on 1 January 2027, hidden on other people’s websites. Each says it’s a different company. Check yours before you call.</p>
+      </div>
       <form id="form" novalidate>
         <div class="modes" role="radiogroup" aria-label="What do you want to check?" id="modes"></div>
         <div id="field"></div>
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
       </form>
-    </div>
-    <div class="try">
-      <div class="poster" id="poster">
-        <p class="pt">One phone number. Twelve real files we read on 1 January 2027.</p>
-        <div class="nums" id="realnum" aria-label="A phone number that starts with 803 and ends with 10. The rest is hidden."></div>
-        <p class="ps">In those files, it says it is</p>
-        <ul id="names"></ul>
-        <p class="pf">All twelve were hidden on other people’s websites. We cover part of the number so nobody calls it by accident.</p>
-      </div>
     </div>
   </section>
 
@@ -42,7 +41,7 @@
   <section class="lines" id="helplines">
     <div class="wrap two">
       <div>
-        <h2>Sometimes there’s no thief. Just one wrong digit.</h2>
+        <h2>Sometimes nobody is lying. One digit is wrong.</h2>
         <p class="body">Schools, hospitals and councils print crisis helplines once and rarely check them again. The same checker reads those too. It knows 39 helplines in five countries, and it catches a swapped digit, a closed line or an old number.</p>
         <div class="under" id="under"></div>
       </div>
@@ -52,7 +51,7 @@
 
   <section class="happened" id="happened">
     <div class="wrap">
-      <h2>It has happened, again and again</h2>
+      <h2>Calls that went wrong</h2>
       <ol id="cases"></ol>
       <div class="law">
         <p>And more crisis numbers are being printed. Since 1 July 2026, public schools in California that issue ID cards to grades 7 to 12 have to print one on each new card. By June 2026, 25 US states required colleges to do the same.</p>
@@ -85,7 +84,7 @@
 
   <section class="judges" id="judges">
     <div class="wrap">
-      <h2>For judges: try to fool it in 60 seconds</h2>
+      <h2>For judges: three calls, 60 seconds</h2>
       <ol class="steps">
         <li><b>Catch a planted file.</b> <button class="link" id="planted" type="button">Read a made-up copy of one</button>. The digits are in a fancy font so that filters miss them. It’s caught anyway, because that number already said it was two other companies.</li>
         <li><b>Check a real number.</b> <button class="link" id="realone" type="button">Try 1-800-221-1212 for Delta</button>, then change any digit and try again.</li>

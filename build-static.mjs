@@ -30,8 +30,8 @@ globalThis.WPU_STATIC = { cases: ${r('public/cases.json', 'utf8')}, book: ${JSON
     }
     throw new Error(${JSON.stringify(live ? 'This copy stays up all the time, but it can’t open links or files. Use the live one for that: ' + live.replace('https://', '') : 'This preview can’t open links or files yet. Try a number, some text, or the made-up school page below.')});
   } };`;
-const font = r('public/fonts/schibsted-grotesk-latin-wght-normal.woff2').toString('base64');
-const css = r('public/style.css', 'utf8').replace('/fonts/schibsted-grotesk-latin-wght-normal.woff2', `data:font/woff2;base64,${font}`);
+const font = r('public/fonts/radio-canada-big-latin-wght-normal.woff2').toString('base64');
+const css = r('public/style.css', 'utf8').replace('/fonts/radio-canada-big-latin-wght-normal.woff2', `data:font/woff2;base64,${font}`);
 const safe = s => s.replace(/<\/script/gi, '<\\/script');
 const html = r('public/index.html', 'utf8')
   .replace(/<link rel="preload".*\n/, '').replace('<link rel="stylesheet" href="/style.css">', () => `<style>${css}</style>`)

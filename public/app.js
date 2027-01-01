@@ -53,7 +53,7 @@ let shown = false;
 function drawCard(focus) {
   $('#card').innerHTML = `<div class="strip"><b>Larkfield High School</b><span>a made-up school</span></div>` + CARD.map((r, i) => {
     const bad = r.digits !== RIGHT[i], cut = groups(r.digits.length);
-    const cells = [...r.digits].map((c, k) => `<button type="button" class="d ${shown && c !== RIGHT[i][k] ? 'bad' : ''}" data-r="${i}" data-k="${k}" aria-label="Digit ${k + 1} of the ${esc(r.name)} number, ${c}. Press to change it.">${c}</button>${cut.includes(k + 1) ? '<span class="gap"></span>' : ''}`).join('');
+    const cells = [...r.digits].map((c, k) => `<button type="button" class="d ${shown && c !== RIGHT[i][k] ? 'bad' : ''}" data-r="${i}" data-k="${k}" aria-label="Digit ${k + 1} of the number for ${esc(r.name)}, ${c}. Press to change it.">${c}</button>${cut.includes(k + 1) ? '<span class="gap"></span>' : ''}`).join('');
     let say = '';
     if (shown && index) {
       const res = checkLines(textToLines(r.make(r.digits)), index)[0];
@@ -214,7 +214,27 @@ $('#run').addEventListener('click', () => {
 drawModes(); drawCard();
 $('#realnum').innerHTML = masked('803•••••10');
 const NAMES = ['United Airlines', 'Delta Air Lines', 'Southwest Airlines', 'British Airways', 'Frontier Airlines', 'Breeze Airways', 'Copa Airlines', 'Cathay Pacific', 'Iberia', 'Expedia', 'Priceline', 'JustFly'];
-$('#names').innerHTML = NAMES.map((n, i) => `<li style="--i:${i}">${n}</li>`).join('');
+$('#names').innerHTML = NAMES.map(n => `<li>${n}</li>`).join('');
+/* the name on the call changes, the number doesn't */
+(() => {
+  const now = $('#now'), says = $('#says'), li = [...document.querySelectorAll('#names li')];
+  const show = (t, i) => { now.innerHTML = `<span>${t}</span>`; li.forEach((x, k) => x.classList.toggle('on', i === undefined ? true : k === i)); };
+  const end = () => { says.textContent = 'says it’s'; show('12 companies'); };
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return end();
+  says.textContent = 'You call one number'; show('Who is this?', -1); let t = 1300;
+  NAMES.forEach((n, i) => { setTimeout(() => { says.textContent = 'says it’s'; show(n, i); }, t); t += i < 3 ? 950 : 300; });
+  setTimeout(end, t + 250);
+})();
+/* the name on the call changes, the number doesn't */
+(() => {
+  const now = $('#now'), says = $('#says'), li = [...document.querySelectorAll('#names li')];
+  const show = (t, i) => { now.innerHTML = `<span>${t}</span>`; li.forEach((x, k) => x.classList.toggle('on', i === undefined ? true : k === i)); };
+  const end = () => { says.textContent = 'says it’s'; show('12 companies'); };
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return end();
+  says.textContent = 'You call one number'; show('Who is this?', -1); let t = 1300;
+  NAMES.forEach((n, i) => { setTimeout(() => { says.textContent = 'says it’s'; show(n, i); }, t); t += i < 3 ? 950 : 300; });
+  setTimeout(end, t + 250);
+})();
 (STATIC ? Promise.resolve(STATIC.cases) : fetch('/cases.json').then(r => r.json())).then(c => { $('#cases').innerHTML = c.map(x => `<li><div><p class="yr">${x.year}</p><p class="wh">${esc(x.where)}</p></div><div><h3>${esc(x.head)}</h3><p>${esc(x.what)}</p><p class="srcs">${x.src.map(s => `<a href="${esc(s[1])}" rel="noreferrer">${esc(s[0])}</a>`).join('')}</p></div></li>`).join(''); });
 book = await api('/api/book'); index = prepare(book); drawBook(); if (mode === 'number' && !$('#num').value) drawModes(); if (shown) drawCard();
 const m = !STATIC && /^\/(r|w)\/([A-Za-z0-9]+)$/.exec(location.pathname);
