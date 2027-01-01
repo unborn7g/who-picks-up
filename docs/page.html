@@ -130,7 +130,7 @@ h2{font-weight:800;font-stretch:80%;font-size:clamp(46px,5.6vw,92px);line-height
 #l1 .row1 input:focus-visible,#l1 .row1 textarea:focus-visible{outline:0}
 #l1 .row1 input::placeholder,#l1 .row1 textarea::placeholder{color:#4B0410;opacity:.62;font-weight:600}
 #l1 .go[disabled]{cursor:progress}
-#l1 .row1 textarea{display:block;width:100%;min-height:118px;resize:vertical;background:none;border:0;outline:0;font-size:20px;line-height:1.4;font-weight:600}
+#l1 .row1 textarea{display:block;width:100%;min-height:118px;resize:none;background:none;border:0;outline:0;font-size:20px;line-height:1.4;font-weight:600}
 #l1 .drop{flex:1;display:flex;align-items:center;gap:20px;padding:10px 10px 10px 20px;cursor:pointer;border:0!important}#l1 .drop b{flex:1;font-size:20px;line-height:1.25}#l1 .drop .pickb{background:var(--red);color:#fff;border-radius:19px;padding:0 26px;min-height:60px;display:flex;align-items:center;font-size:19px;font-weight:700;opacity:1;margin:0;white-space:nowrap}
 #l1 .drop input{position:absolute;opacity:0;width:1px;height:1px}#l1 .drop.over{background:#ffffff59;border-radius:19px}
 .msg{min-height:30px;margin-top:10px;font-weight:600;font-size:17px;pointer-events:auto}.msg.bad::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--red);margin-right:9px}.msg button{text-decoration:underline;text-underline-offset:3px;font-weight:700;min-height:30px;cursor:pointer}
@@ -197,6 +197,8 @@ footer{background:var(--wine);color:#FFEDEAd9;padding:52px 0 64px}footer p{max-w
  .rows{grid-template-columns:1fr}.bk summary{font-size:21px}.under{flex-wrap:wrap}.law{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.nb{white-space:nowrap}.btn{white-space:nowrap;flex:none}#l1.done .ans{margin-bottom:.1em}.result{position:relative;z-index:5;margin-top:-18px}
 </style>
 </head>
 <body>
@@ -410,6 +412,11 @@ const { prepare, checkLines, checkCompany, mask, tally } = (() => {
 
 const EMERGENCY = new Set(['911', '999', '112', '000', '111', '101', '211', '311', '511', '411', '611', '711', '811', '511', '105']);
 const TOLLFREE = /^(8(00|33|44|55|66|77|88)\d{7}|08\d{6,9}|1[38]00\d{6})$/;
+// A capitalised word that starts a new label, and isn't just how to reach the same place.
+const LABEL = /(?<![A-Za-z])(?!(?:Call|Text|Phone|Tel|Telephone|Toll|Free|Tty|Dial|Or|And|For|From|At|On|In|To|Available|Open|Hours|Chat|Visit|Whatsapp|WhatsApp|Sms|Email|Web|Website|Online|Spanish|English|French|Press|Option|Then|Monday|Daily|If|You|Your|Us|Canada|International|Outside|Local|Main|Alternative|Alternate|Espa\u00f1ol|En|Para)\b)[A-Z][a-z]+/;
+// Airlines whose everyday name is also an ordinary word. It counts only right before words like these.
+const EVERYDAY = new Set(['Delta', 'United', 'Southwest', 'Frontier', 'Breeze', 'Copa', 'Cathay']);
+const SERVICE = '(?=(?:[’\']s)?\\s+(?:customer|reservations?|airlines?|flights?|bookings?)\\b)';
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['’]/g, "['’]").replace(/\s+/g, '\\s+');
 
 function prepare(book) {
@@ -419,6 +426,10 @@ function prepare(book) {
   for (const c of companies) for (const a of c.aliases) {
     const strict = /^(chase|iberia|microsoft|volaris|priceline|expedia)$/.test(a);
     names.push({ h: c, a, re: new RegExp(`(?<![A-Za-z0-9])${strict ? `(?:${a.toUpperCase()}|${a[0].toUpperCase()}${esc(a.slice(1))})` : esc(a)}(?![A-Za-z0-9])`, strict ? 'g' : 'gi') });
+  }
+  for (const c of companies) {
+    const w = c.name.split(' ')[0];
+    if (EVERYDAY.has(w)) names.push({ h: c, a: w, re: new RegExp(`(?<![A-Za-z0-9])${w}${SERVICE}`, 'g') });
   }
   for (const h of book.helplines) {
     for (const n of h.numbers) numbers.push({ ...n, key: normal(n.value), h });
@@ -448,7 +459,9 @@ function ownerOf(lines, i, num, index) {
   const own = lines[i].names;
   const before = own.filter(n => n.start < num.start).at(-1);
   if (before) {
-    // Another number between the name and this one is fine: "call X or Y".
+    // Another number between the name and this one is fine: "call X or Y". A new label isn't: "X 123. Front office 456".
+    const prev = lines[i].nums.filter(x => x.end <= num.start && x.start >= before.end).at(-1);
+    if (prev && LABEL.test(lines[i].text.slice(prev.end, num.start))) return null;
     return before.h;
   }
   const after = own.find(n => n.start >= num.end);
@@ -514,7 +527,12 @@ function checkLines(rawLines, index, { country, title = '', own } = {}) {
       if (num.use === 'fax') continue;
       const key = num.value;
       if (EMERGENCY.has(key)) continue;
-      const named = ownerOf(lines, i, num, index);
+      let named = ownerOf(lines, i, num, index);
+      if (named && !named.company) {
+        // "Call Delta on 1-800…, or Trevor Project on 1-866…": a company's own number with its name beside it is that company's.
+        const o = index.companies.find(c => c.keys.has(key));
+        if (o && new RegExp(`\\b${esc(o.name.split(' ')[0])}\\b`).test(line.text.slice(Math.max(0, num.start - 40), num.end + 20))) named = o;
+      }
       const exact = index.numbers.filter(n => n.key === key);
       let verdict, h, official, why, off;
       const helpline = named && !named.company;
@@ -555,7 +573,7 @@ function checkLines(rawLines, index, { country, title = '', own } = {}) {
         } else if (helpline && (TOLLFREE.test(key) || (num.use === 'text' && key.length <= 6) || key.length === 3)) {
           h = named;
           if (named.closed) { verdict = 'closed'; why = named.closed.say; }
-          else { verdict = 'wrong'; why = `${named.name} doesn’t publish this number on its own page.`; }
+          else { const o = index.companies.find(x => x.keys.has(key)); verdict = 'wrong'; why = o ? `This number belongs to ${o.name}, not ${named.name}.` : `${named.name} doesn’t publish this number on its own page.`; }
         } else if (key.length === 3) continue;
         else { verdict = 'unknown'; why = 'We don’t have an official page for this one yet, so a person has to check it.'; }
       }
@@ -905,6 +923,8 @@ return { flight };
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/** Text for the page, with phone numbers that never break across two lines. */
+const txt = s => esc(s).replace(/(?<![\w-])[\d(][\d() -]{6,}\d(?![\w-])/g, '<span class="nb">$&</span>');
 const day = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const STATIC = globalThis.WPU_STATIC;   // the always-on copy carries its book with it and has no computer behind it
@@ -1024,11 +1044,11 @@ function drawResult(r) {
     else if (diff) { const [x, y] = pair(one.value, one.official); panel.hidden = false; panel.innerHTML = `<div><p>${CROSS}${gave}</p><div class="n">${x}</div></div><div><p>${TICK}Its official page</p><div class="n">${y}</div></div>`; copyThis = one.officialShown || one.official; }
     else if (one.verdict === 'right') { panel.hidden = false; panel.innerHTML = `<div><p>${TICK}${one.company ? 'On its official page' : 'The number it publishes'}</p><div class="n">${print(one.value)}</div></div>`; copyThis = one.shown; }
     else { const c = real(one), f = one.verdict === 'notown' && firstOf(c); panel.hidden = false; panel.innerHTML = `<div><p>${one.verdict === 'notown' ? CROSS : ''}${gave}</p><div class="n">${print(one.value)}</div></div>${f ? `<div><p>${TICK}Its official page</p><div class="n">${print(f.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''))}</div></div>` : ''}`; copyThis = f || ''; }
-    more = `${esc(one.why)}${one.source ? ` ${link(one)}${one.seen ? ', last confirmed ' + day(one.seen) : ''}.` : ''}`;
+    more = `${txt(one.why)}${one.source ? ` ${link(one)}${one.seen ? ', last confirmed ' + day(one.seen) : ''}.` : ''}`;
     if (one.verdict === 'closed' && one.fix) more += `<small>Use instead: ${esc(one.fix).replace(/\n/g, ', ')}</small>`;
   } else {
     const bad = r.results.filter(x => BAD.includes(x.verdict)).length;
-    more = `${r.results.length ? `We read ${count(r.results.length, 'number', 'numbers')} on ` : 'We read '}${r.url ? `<a href="${esc(r.url)}" rel="noreferrer">${esc((r.title || r.url).slice(0, 90))}</a>` : esc((r.title || 'your file').slice(0, 90))}.${bad ? ` ${bad === 1 ? 'One' : bad} would send people to the wrong place.` : ''}`;
+    more = `${r.results.length ? `We read ${count(r.results.length, 'number', 'numbers')} on ` : 'We read '}${r.url ? `<a href="${esc(r.url)}" rel="noreferrer">${esc((r.title || r.url).slice(0, 90))}</a>` : esc((r.title || 'your file').slice(0, 90)).replace(/^The text/, 'the text')}.${bad ? ` ${bad === 1 ? 'One' : bad} would send people to the wrong place.` : ''}`;
   }
   const notes = [r.note, r.looked?.length && `We read ${count(r.looked.length, 'page', 'pages')} on the company’s own site.`, r.searched && `We searched the web and opened ${count(r.claimed, 'page', 'pages')} that carry it.`].filter(Boolean);
   $('#why').innerHTML = more + (notes.length ? `<small>${esc(notes.join(' '))}</small>` : '');
@@ -1042,7 +1062,7 @@ function drawResult(r) {
 /* ---------- every number, underneath ---------- */
 function item(r) {
   const diff = r.official && r.official !== r.value && r.verdict !== 'closed', [top, low] = diff ? pair(r.value, r.official) : [r.verdict === 'poses' ? esc(r.shown) : print(r.value), ''];
-  return `<article class="item"><div><p class="tag ${r.verdict}">${TAG[r.verdict]}</p><h3>${esc(r.name || (r.verdict === 'poses' ? `It can’t be all ${r.poses.length} of these` : 'We don’t know whose number this is'))}</h3><p>${esc(r.why)}</p>${r.source ? `<p class="small">${link(r)}${r.seen ? `, last confirmed ${day(r.seen)}` : ''}</p>` : ''}</div>
+  return `<article class="item"><div><p class="tag ${r.verdict}">${TAG[r.verdict]}</p><h3>${esc(r.name || (r.verdict === 'poses' ? `It can’t be all ${r.poses.length} of these` : 'We don’t know whose number this is'))}</h3><p>${txt(r.why)}</p>${r.source ? `<p class="small">${link(r)}${r.seen ? `, last confirmed ${day(r.seen)}` : ''}</p>` : ''}</div>
     <div class="cmp"><div><p>On this page</p><div class="n">${top}</div></div>${low ? `<div><p>On its official page</p><div class="n good">${low}</div></div>` : ''}${r.poses?.length > 1 ? `<div><p>It has said it is</p><p>${esc(r.poses.map(brief).join(', '))}</p></div>` : ''}${r.line ? `<blockquote>${esc(r.line)}</blockquote>` : ''}</div>
     ${r.fix ? `<div class="fix"><pre>${r.verdict === 'closed' ? 'Use one of these: ' : 'Use '}${esc(r.fix)}</pre><button type="button" data-copy="${esc(r.fix)}">Copy</button></div>` : ''}</article>`;
 }
@@ -1100,7 +1120,7 @@ function drawCard(focus) {
     const bad = r.digits !== RIGHT[i], cut = cuts(r.digits);
     const cells = [...r.digits].map((c, k) => `${cut.includes(k) ? '<span class="gap"></span>' : ''}<button type="button" class="d ${shown && c !== RIGHT[i][k] ? 'bad' : ''}" data-r="${i}" data-k="${k}" aria-label="Digit ${k + 1} of the number for ${esc(r.name)}, ${c}. Press to change it.">${c}</button>`).join('');
     const res = shown && index && checkLines(textToLines(r.make(r.digits)), index)[0];
-    return `<div class="row"><p class="nm">${esc(r.name)}</p><div class="nums"><span class="w">${r.lead}</span>${cells}</div>${!res && !shown ? '' : bad ? `<p class="say bad">${esc(res?.why || `${r.name} doesn’t publish this number.`)}</p>` : '<p class="say ok">Matches its official page.</p>'}</div>`;
+    return `<div class="row"><p class="nm">${esc(r.name)}</p><div class="nums"><span class="w">${r.lead}</span>${cells}</div>${!res && !shown ? '' : bad ? `<p class="say bad">${txt(res?.why || `${r.name} doesn’t publish this number.`)}</p>` : '<p class="say ok">Matches its official page.</p>'}</div>`;
   }).join('');
   const wrong = CARD.filter((r, i) => r.digits !== RIGHT[i]).length;
   $('#under').innerHTML = shown ? `<span>${wrong ? 'Tap any digit to change it. Try to slip one past it.' : 'All three are right. Now tap a digit and break one.'}</span>` : '<button class="btn" type="button" id="show">Show me</button><span>One number on this card is wrong. Can you see it?</span>';
