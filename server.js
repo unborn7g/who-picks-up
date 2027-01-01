@@ -8,13 +8,16 @@ import { tally } from './src/check.js';
 import { examine, checkNumber } from './src/examine.js';
 import { textToLines } from './src/html.js';
 import { canSearch, findSearch } from './src/search.js';
-import { checkBook, checkWatched } from './src/nightly.js';
+import { shift } from './src/nightly.js';
 import { connected, findGateway } from './src/github.js';
+import { boxCounts } from './src/box.js';
+import { gateway } from './src/gateway.js';
+import { canHear } from './src/voice.js';
 import * as store from './src/store.js';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 const PORT = process.env.PORT || 8080;
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8', '.mp4': 'video/mp4' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8', '.mp4': 'video/mp4', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };
 const CSP = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
 
 // --- limits, so one visitor can't use up the machine for everyone ---
@@ -63,8 +66,8 @@ const night = { running: null, log: [], listeners: new Set() };
 function nightShift() {
   if (night.running) return;
   night.log = [];
-  const log = line => { night.log.push(line); for (const l of night.listeners) l(line); };
-  night.running = checkBook(log).then(async n => { await checkWatched(log); log(`done ${n.ok} ${n.total}`); }).catch(e => log('done 0 0 ' + e.message)).finally(() => { night.running = null; });
+  const log = line => { const x = [new Date().toISOString(), line]; night.log.push(x); for (const l of night.listeners) l(x); };
+  night.running = shift(log).catch(e => log('done 0 0 ' + e.message)).finally(() => { night.running = null; });
 }
 
 const routes = {
@@ -101,17 +104,17 @@ const routes = {
     send(res, 200, w);
   },
   'GET /api/book': async (req, res) => send(res, 200, store.book()),
-  'GET /api/status': async (req, res) => send(res, 200, { night: store.book().night, watching: store.list('watch').length, reports: store.list('reports').length, github: connected(), search: canSearch(), live: true }),
+  'GET /api/status': async (req, res) => send(res, 200, { night: store.book().night, watching: store.list('watch').length, reports: store.list('reports').length, github: connected(), box: !!(await gateway('box')) && (boxCounts() || { files: 0 }), voice: await canHear(), search: canSearch(), live: true }),
   'GET /api/night': async (req, res) => {
     const last = store.load('night.json', {}).at;
     const fresh = last && Date.now() - Date.parse(last) < 10 * 60e3;
     res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', 'x-accel-buffering': 'no' });
     const say = l => res.write(`data: ${JSON.stringify(l)}\n\n`);
     if (!night.running && !fresh) nightShift();
-    else if (!night.running && !night.log.length) { const n = store.load('night.json', {}); const b = store.book(); night.log = [...b.helplines, ...b.companies.filter(c => c.numbers.length && !c.madeup)].map(h => `${h.proof?.ok ? 'seen   ' : 'NOT SEEN'} ${h.name}`).concat(`done ${n.ok} ${n.total}`); }
+    else if (!night.running && !night.log.length) { const s = store.load('shift.json', null); night.log = s ? [...s.events, [s.end, `done ${s.ok} ${s.total}`]] : [[last, 'done 0 0']]; }
     night.log.forEach(say);
     if (!night.running) return res.end();
-    const l = x => { say(x); if (x.startsWith('done')) { night.listeners.delete(l); res.end(); } };
+    const l = x => { say(x); if (x[1].startsWith('done')) { night.listeners.delete(l); res.end(); } };
     night.listeners.add(l); req.on('close', () => night.listeners.delete(l));
   },
 };
@@ -138,7 +141,7 @@ const server = http.createServer(async (req, res) => {
     if (!file.startsWith(HERE)) return send(res, 404, 'Not found', 'text/plain');
     const s = await stat(file).catch(() => null);
     if (!s?.isFile()) return send(res, 404, 'Not found', 'text/plain');
-    send(res, 200, await readFile(file), TYPES[extname(file)] || 'application/octet-stream', extname(file) === '.woff2' ? { 'cache-control': 'public, max-age=31536000' } : {});
+    send(res, 200, await readFile(file), TYPES[extname(file)] || 'application/octet-stream', ['.woff2', '.webp'].includes(extname(file)) ? { 'cache-control': 'public, max-age=31536000' } : {});
   } catch (e) {
     if (res.headersSent) return res.end();
     if (!(e instanceof FriendlyError)) console.error(new Date().toISOString(), path, e);

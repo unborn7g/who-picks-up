@@ -1,32 +1,21 @@
 // Opens one GitHub issue per watched page through the Sprite's GitHub connector.
 // The Sprite's gateway adds the sign-in, so no token is ever stored in this code or on this disk.
 import { readFileSync } from 'node:fs';
+import { gateway } from './gateway.js';
 // The only repository this code may ever touch, whatever else the connector can reach. In a fork, change it in package.json.
 export const REPO = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).repository;
 export const allowed = path => new RegExp(`^/repos/${REPO.replace(/[.]/g, '\\.')}/issues(/\\d+)?$`).test(path);
-let gateway = process.env.GITHUB_GATEWAY || '';   // e.g. https://api.sprites.dev/v1/gateway/github/<connection>
-
-/** Ask the Sprite which connections it has been given, so nothing has to be typed in. */
-export async function findGateway() {
-  if (gateway) return gateway;
-  for (const list of ['https://api.sprites.dev/v1/gateway/list', 'http://sprite.internal/v1/gateway/list']) {
-    try {
-      const text = await (await fetch(list, { signal: AbortSignal.timeout(5000) })).text();
-      const m = /https?:\/\/[^"\s\\]+\/gateway\/github\/[A-Za-z0-9_-]+/.exec(text);
-      if (m) return (gateway = m[0]);
-    } catch { /* not on a Sprite, or no connector yet */ }
-  }
-  return '';
-}
+let base = '';
+export async function findGateway() { return (base ||= await gateway('github')); }
 const TITLE = 'Wrong phone numbers on ';
 
 async function call(method, path, body) {
   if (!allowed(path)) throw new Error('This Sprite may only open issues in ' + REPO);
-  const r = await fetch(gateway + path, { method, headers: { accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'who-picks-up' }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(20000) });
+  const r = await fetch(base + path, { method, headers: { accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'who-picks-up' }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
   return r.json();
 }
-export const connected = () => !!gateway;
+export const connected = () => !!base;
 const safe = s => String(s || '').replace(/[`<>@]/g, ' ').replace(/\s+/g, ' ');
 
 export function issueBody(w, bad) {

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { htmlToLines, textToLines, decode } from './html.js';
 import { FriendlyError } from './fetch.js';
+import { isSound, listen } from './voice.js';
 
 function run(cmd, args, ms = 40000) {
   return new Promise((resolve, reject) => {
@@ -20,7 +21,7 @@ async function withFile(buf, name, fn) {
   const dir = await mkdtemp(join(tmpdir(), 'wpu-'));
   try { const f = join(dir, name); await writeFile(f, buf); return await fn(f, dir); } finally { await rm(dir, { recursive: true, force: true }); }
 }
-const sniff = b => b.subarray(0, 1024).includes('%PDF-') ? 'pdf'
+const sniff = b => isSound(b) ? 'sound' : b.subarray(0, 1024).includes('%PDF-') ? 'pdf'
   : b[0] === 0x89 && b[1] === 0x50 ? 'png' : b[0] === 0xff && b[1] === 0xd8 ? 'jpg'
   : b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WEBP' ? 'webp'
   : b.subarray(4, 8).toString() === 'ftyp' ? 'heic' : 'text';
@@ -36,6 +37,7 @@ async function ocr(file) {
 export async function read(buf, type = '') {
   const kind = sniff(buf);
   if (kind === 'heic') throw new FriendlyError('That photo is in Apple’s HEIC format. Send it as a JPG, or take a screenshot of it.');
+  if (kind === 'sound') return { kind: 'Voicemail', title: '', lines: textToLines(await listen(buf)) };
   if (kind === 'pdf') return withFile(buf, 'in.pdf', async (f, dir) => {
     const text = await run('pdftotext', ['-layout', '-l', '60', f, '-']).catch(() => { throw new FriendlyError('We couldn’t read that PDF.'); });
     if (text.replace(/\s/g, '').length > 40) return { kind: 'PDF', title: '', lines: pdfLines(text) };
@@ -45,7 +47,7 @@ export async function read(buf, type = '') {
     return { kind: 'Scanned PDF', title: '', lines: textToLines(all) };
   });
   if (kind !== 'text') return withFile(buf, 'in.' + kind, async f => ({ kind: 'Photo', title: '', lines: textToLines(await ocr(f).catch(() => { throw new FriendlyError('We couldn’t read that picture.'); })) }));
-  if (buf.includes(0)) throw new FriendlyError('We can read web pages, PDFs, photos and plain text.');
+  if (buf.includes(0)) throw new FriendlyError('We can read web pages, PDFs, photos, voicemails and plain text.');
   const s = buf.toString('utf8');
   if (/html|xml/i.test(type) || /<(html|body|div|p|table|ul)\b/i.test(s.slice(0, 5000))) return { kind: 'Web page', ...htmlToLines(s) };
   return { kind: 'Text', title: '', lines: textToLines(decode(s)) };

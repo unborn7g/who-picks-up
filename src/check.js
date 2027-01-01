@@ -3,6 +3,11 @@ import { findNumbers, normal, distance, tidy } from './phone.js';
 
 const EMERGENCY = new Set(['911', '999', '112', '000', '111', '101', '211', '311', '511', '411', '611', '711', '811', '511', '105']);
 const TOLLFREE = /^(8(00|33|44|55|66|77|88)\d{7}|08\d{6,9}|1[38]00\d{6})$/;
+// A capitalised word that starts a new label, and isn't just how to reach the same place.
+const LABEL = /(?<![A-Za-z])(?!(?:Call|Text|Phone|Tel|Telephone|Toll|Free|Tty|Dial|Or|And|For|From|At|On|In|To|Available|Open|Hours|Chat|Visit|Whatsapp|WhatsApp|Sms|Email|Web|Website|Online|Spanish|English|French|Press|Option|Then|Monday|Daily|If|You|Your|Us|Canada|International|Outside|Local|Main|Alternative|Alternate|Espa\u00f1ol|En|Para)\b)[A-Z][a-z]+/;
+// Airlines whose everyday name is also an ordinary word. It counts only right before words like these.
+const EVERYDAY = new Set(['Delta', 'United', 'Southwest', 'Frontier', 'Breeze', 'Copa', 'Cathay']);
+const SERVICE = '(?=(?:[’\']s)?\\s+(?:customer|reservations?|airlines?|flights?|bookings?)\\b)';
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['’]/g, "['’]").replace(/\s+/g, '\\s+');
 
 export function prepare(book) {
@@ -12,6 +17,10 @@ export function prepare(book) {
   for (const c of companies) for (const a of c.aliases) {
     const strict = /^(chase|iberia|microsoft|volaris|priceline|expedia)$/.test(a);
     names.push({ h: c, a, re: new RegExp(`(?<![A-Za-z0-9])${strict ? `(?:${a.toUpperCase()}|${a[0].toUpperCase()}${esc(a.slice(1))})` : esc(a)}(?![A-Za-z0-9])`, strict ? 'g' : 'gi') });
+  }
+  for (const c of companies) {
+    const w = c.name.split(' ')[0];
+    if (EVERYDAY.has(w)) names.push({ h: c, a: w, re: new RegExp(`(?<![A-Za-z0-9])${w}${SERVICE}`, 'g') });
   }
   for (const h of book.helplines) {
     for (const n of h.numbers) numbers.push({ ...n, key: normal(n.value), h });
@@ -41,7 +50,9 @@ function ownerOf(lines, i, num, index) {
   const own = lines[i].names;
   const before = own.filter(n => n.start < num.start).at(-1);
   if (before) {
-    // Another number between the name and this one is fine: "call X or Y".
+    // Another number between the name and this one is fine: "call X or Y". A new label isn't: "X 123. Front office 456".
+    const prev = lines[i].nums.filter(x => x.end <= num.start && x.start >= before.end).at(-1);
+    if (prev && LABEL.test(lines[i].text.slice(prev.end, num.start))) return null;
     return before.h;
   }
   const after = own.find(n => n.start >= num.end);
@@ -80,7 +91,7 @@ export function checkCompany(key, company, index, { live } = {}) {
   if (owner) return { ...base, verdict: 'wrong', why: `This number belongs to ${owner.name}, not ${company.name}.` };
   if (!company) return { ...base, verdict: 'unknown', why: 'We haven’t seen who this number belongs to. Tell us which company it’s meant to be, and we’ll look on that company’s own site.' };
   const near = [...company.keys].map(k => ({ k, d: distance(key, k) })).filter(x => x.d === 1 && x.k.length >= 9)[0];
-  if (near) return { ...base, official: near.k, verdict: 'wrong', why: `This is one digit away from ${its(company.name)} real number. It’s an easy slip, and a stranger’s phone rings.` };
+  if (near) return { ...base, official: near.k, verdict: 'wrong', why: `${key.length === near.k.length && [...key].filter((c, i) => c !== near.k[i]).length === 2 ? `This is ${its(company.name)} real number with two digits swapped` : `This is one digit away from ${its(company.name)} real number`}. It’s an easy slip, and a stranger’s phone rings.` };
   if (company.keys.size || live?.numbers?.length) return { ...base, verdict: 'notown', why: `${company.name} doesn’t print this number on ${live ? 'its own site, as far as we could read it' : 'its own contact page'}. Don’t call it until you’ve checked there yourself.` };
   return { ...base, verdict: 'notown0', why: company.none || `We couldn’t read a phone number on ${its(company.name)} own site, so nothing there backs this one up.` };
 }
@@ -107,7 +118,12 @@ export function checkLines(rawLines, index, { country, title = '', own } = {}) {
       if (num.use === 'fax') continue;
       const key = num.value;
       if (EMERGENCY.has(key)) continue;
-      const named = ownerOf(lines, i, num, index);
+      let named = ownerOf(lines, i, num, index);
+      if (named && !named.company) {
+        // "Call Delta on 1-800…, or Trevor Project on 1-866…": a company's own number with its name beside it is that company's.
+        const o = index.companies.find(c => c.keys.has(key));
+        if (o && new RegExp(`\\b${esc(o.name.split(' ')[0])}\\b`).test(line.text.slice(Math.max(0, num.start - 40), num.end + 20))) named = o;
+      }
       const exact = index.numbers.filter(n => n.key === key);
       let verdict, h, official, why, off;
       const helpline = named && !named.company;
@@ -148,7 +164,7 @@ export function checkLines(rawLines, index, { country, title = '', own } = {}) {
         } else if (helpline && (TOLLFREE.test(key) || (num.use === 'text' && key.length <= 6) || key.length === 3)) {
           h = named;
           if (named.closed) { verdict = 'closed'; why = named.closed.say; }
-          else { verdict = 'wrong'; why = `${named.name} doesn’t publish this number on its own page.`; }
+          else { const o = index.companies.find(x => x.keys.has(key)); verdict = 'wrong'; why = o ? `This number belongs to ${o.name}, not ${named.name}.` : `${named.name} doesn’t publish this number on its own page.`; }
         } else if (key.length === 3) continue;
         else { verdict = 'unknown'; why = 'We don’t have an official page for this one yet, so a person has to check it.'; }
       }

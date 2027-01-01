@@ -1,4 +1,4 @@
-![The name on the call keeps changing. The number doesn't.](docs/caller-id.svg)
+![The Who Picks Up page: a red telephone receiver beside the words: Who really picks up?](docs/hero.jpg)
 
 ```
 00:00   You look up your airline's number, and you call it.
@@ -9,21 +9,26 @@
 
 # Who Picks Up
 
-**Check a phone number before you call it.** Who Picks Up looks for the number on the company's own page, and remembers every company that number has said it was. Crisis helplines on school pages and ID cards go through the same check.
+**An agent that works the night shift on phone numbers.** It lives on its own Fly.io Sprite. It rereads the official page behind every number in its book, checks the pages it has been asked to watch, and opens a GitHub issue with the exact fix when one of them would send people to the wrong place. When the page is right, it closes the issue and goes back to sleep.
+
+You can also hand it a number yourself. It looks for it on the company's own page, and remembers every company that number has said it was. Crisis helplines on school pages and ID cards go through the same check.
 
 _The live page and the video are being added today._
 
-Made for Fly.io Hack-mas. It lives on a Fly.io Sprite.
+Made for Fly.io Hack-mas.
 
-## Make three calls (60 seconds, no sign-up)
+## For judges: one press, 60 seconds
 
-Everything is at the bottom of the page.
+Open the page and press **Judges: 60-second test** at the top. No sign-up. The agent tests itself in front of you:
 
-| Press | What you'll see |
+| It does this | So you can see that |
 | --- | --- |
-| **Read a made-up copy of one** | A planted file, its digits in a fancy font so that filters miss them. Caught, because that number already said it was two other companies. |
-| **Try 1-800-221-1212 for Delta** | The real number passes. Change any digit and try again. |
-| **Read the made-up school's help page** | Three planted mistakes. See if it finds those three and leaves the good numbers alone. |
+| Takes a real company's number and breaks one digit at random | it catches a slip it has never seen before. Press again for a different one. |
+| Checks a real number that nobody touched | it doesn't cry wolf |
+| Reads our made-up copy of a planted file, its digits in a fancy font so that filters miss them | that number had already said it was two other companies |
+| Reads a made-up school's help page | it finds the three planted mistakes and leaves the good numbers alone |
+
+Then try your own number at the top.
 
 ## Who's been calling
 
@@ -56,7 +61,7 @@ No AI guesses a phone number. Plain rules decide, and every rule has a test (`np
 
 ## The night shift
 
-Every night the Sprite wakes, opens the official page behind each number in its book, and confirms the number is still printed there (`src/nightly.js`). It never changes the book by itself. For a page it watches, it opens a GitHub issue with the exact fix and closes it once the page is right (`src/github.js`). Then it goes back to sleep.
+On each shift the Sprite wakes, opens the 58 official pages behind the numbers in its book, and confirms each number is still printed there (`src/nightly.js`). It never changes the book by itself. For a page it watches, it opens a GitHub issue with the exact fix and closes it once the page is right (`src/github.js`). Then it goes back to sleep. Everything it does gets a line and a time, and the page shows that log as it was written. A page that a visitor asks it to watch stays private: its address never goes into the log.
 
 ## Why a Sprite picks up
 
@@ -79,7 +84,14 @@ Inside a new Sprite:
 curl -fsSL https://raw.githubusercontent.com/unborn7g/who-picks-up/main/setup.sh | bash
 ```
 
-Then connect GitHub (and Tavily, if you want web search) in the Fly.io dashboard under **Connectors** and give this Sprite access. It finds both by itself.
+It fetches the code, runs the tests, starts the page and works a first night shift. Then connect GitHub (and Tavily, if you want web search) in the Fly.io dashboard under **Connectors** and give this Sprite access. It finds both by itself.
+
+A Sprite's address is private until you open it up. These two are set from outside, with Fly.io's own `fly` command, and the script prints them with your paths filled in:
+
+```bash
+fly sprites config update -o <org> <sprite> --url-auth public        # let anyone open the page
+fly sprites automations create -o <org> <sprite> night --cron '0 2 * * *' --exec --after sleep_if_woken --timeout 15m -- <the line setup.sh prints>
+```
 
 On your own computer, with Node 22 or newer: `npm start`, then open `http://localhost:8080`. There is nothing to install. Photos need `tesseract` and PDFs need `pdftotext`.
 
@@ -92,6 +104,6 @@ On your own computer, with Node 22 or newer: `npm start`, then open `http://loca
 
 ## Credits
 
-Typeface: Radio Canada Big, SIL Open Font License. Code: MIT.
+Typeface: Bricolage Grotesque, SIL Open Font License (`public/fonts/OFL.txt`). The telephone and the plane are our own 3D models. Code: MIT.
 
 **If you need to talk to someone now:** US and Canada, call or text 988. UK and Ireland, call Samaritans on 116 123. Australia, call 13 11 14. Anywhere else, [findahelpline.com](https://findahelpline.com).

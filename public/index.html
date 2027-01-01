@@ -3,104 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Who Picks Up: check a phone number before you call it</title>
-<meta name="description" content="Is that really the airline’s number? Who Picks Up checks it against the company’s own page, and catches one number posing as many companies. It checks school helplines too.">
+<title>Who Picks Up: who really answers that number?</title>
+<meta name="description" content="An agent on the night shift. It rereads companies’ official pages, catches wrong phone numbers and reports them. Check one yourself before you call it.">
+<meta name="theme-color" content="#FFBECC">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/radio-canada-big-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the checker</a>
-<header class="top">
-  <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1v3.49c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02z"/></svg>Who Picks Up</a>
-  <nav aria-label="Sections"><a href="/#helplines">School helplines</a><a href="/#happened">Wrong calls</a><a href="/#book">The night shift</a><a href="/#judges">For judges</a></nav>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="p" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1v3.49c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02z"/></symbol>
+<filter id="lg" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feImage id="lgm" x="0" y="0" width="100" height="100" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="64" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <main id="main">
-  <section class="hero" aria-labelledby="h1">
-    <div class="caller" id="poster">
-      <p class="ps" id="says">says it’s</p>
-      <p class="cn" id="now" aria-hidden="true"><span>Who is this?</span></p>
-      <div class="nums" id="realnum" role="img" aria-label="A phone number that starts with 803 and ends with 10. The rest is hidden."></div>
-      <ul id="names" aria-label="The twelve companies this one number says it is"></ul>
-    </div>
+<section class="look" id="l1" aria-label="Check a phone number">
+  <header class="bar"><a class="brand" href="/"><svg class="ph" aria-hidden="true"><use href="#p"/></svg>Who Picks Up</a>
+    <nav aria-label="Sections"><a href="#nt">The night shift</a><a href="#helplines">School helplines</a><a href="#happened">Wrong calls</a></nav><a class="jb" id="jb" href="#judges">Judges: 60-second test</a></header>
+  <div class="stage" role="button" tabindex="0" aria-label="A red telephone. Press to make it ring, or use the arrow keys to turn it."><img class="s" src="/phone/shadow.webp" alt="" draggable="false"><div class="wv"><i></i><i></i><i></i></div><canvas id="gc" width="1000" height="1000"></canvas><canvas id="rd" width="1000" height="1000"></canvas></div>
+  <p id="tip">Tap the phone, or drag to turn it</p>
+  <div class="copy">
     <div class="ask">
-      <div class="askhead">
-        <h1 id="h1">Who really picks up?</h1>
-        <p class="lead">That one number is in twelve files we read on 1 January 2027, hidden on other people’s websites. Each says it’s a different company. Check yours before you call.</p>
-      </div>
+      <h1><i>Who really</i><br><i>picks up?</i></h1>
+      <p class="lead">An agent on the night shift. It rereads companies’ official pages, catches wrong phone numbers and reports them on GitHub. Try it on yours.</p>
       <form id="form" novalidate>
         <div class="modes" role="radiogroup" aria-label="What do you want to check?" id="modes"></div>
         <div id="field"></div>
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
       </form>
     </div>
-  </section>
+    <div class="res" id="res" tabindex="-1" aria-live="polite"><p class="ans"></p><div class="panel glass" id="panel" hidden></div><p class="why" id="why"></p><div class="acts" id="acts"></div></div>
+  </div>
+</section>
 
-  <section id="result" class="result" hidden tabindex="-1" aria-live="polite"></section>
+<section id="result" class="result" hidden aria-label="Every number we found"></section>
 
-  <section class="lines" id="helplines">
-    <div class="wrap two">
-      <div>
-        <h2>Sometimes nobody is lying. One digit is wrong.</h2>
-        <p class="body">Schools, hospitals and councils print crisis helplines once and rarely check them again. The same checker reads those too. It knows 39 helplines in five countries, and it catches a swapped digit, a closed line or an old number.</p>
-        <div class="under" id="under"></div>
-      </div>
-      <div class="idcard" id="card" aria-label="Back of a made-up student ID card"></div>
+<section id="judges" aria-labelledby="jh">
+  <div class="wrap two">
+    <div><h2 id="jh">For judges: one press, 60 seconds.</h2>
+      <p class="body">The agent takes a real company’s number, breaks one digit at random and checks itself. Then it reads a planted file and a school’s help page. Press it twice and you’ll get a different number.</p>
+      <button class="btn" id="test" type="button">Start the 60-second test</button><p class="small" id="testmsg" role="status"></p></div>
+    <ol class="tests" id="tests"></ol>
+  </div>
+</section>
+
+<section id="sb" aria-labelledby="sbh">
+  <div class="tx"><h2 id="sbh">One number.<br>Twelve companies.</h2><p>We found the same phone number planted in files that claimed to be customer support for all twelve. Press a company to see its real number.</p></div>
+  <div id="src"><b>803 ••• ••10</b><small>planted in all twelve files</small></div>
+  <div id="own" role="status" hidden></div>
+</section>
+
+<section id="nt" aria-labelledby="nth">
+  <div class="tx"><h2 id="nth">It works<br>the night shift.</h2>
+    <p>Who Picks Up is an agent with one job: find out who really picks up, and get wrong numbers fixed. It lives on its own computer, and nobody has to ask.</p>
+    <button class="btn" id="run" type="button">Run a shift now</button>
+    <p class="small" id="nightmsg" role="status"></p></div>
+  <ol class="lg" id="shift">
+    <li data-k="wake"><b>It wakes up</b><span>On its own computer at Fly.io</span></li>
+    <li data-k="book"><b>It rereads the official pages</b><span>Is each number still printed there?</span></li>
+    <li data-k="watch"><b>It checks the pages it watches</b><span>Has anything changed, or been fixed?</span></li>
+    <li data-k="box" hidden><b>It opens the print folder</b><span>ID cards and posters in Box, before they’re printed</span></li>
+    <li data-k="git"><b>It reports on GitHub</b><span>With the exact fix, and closes the report once it’s done</span></li>
+    <li data-k="done"><b>It goes back to sleep</b><span>Until the next shift, or until someone checks a number</span></li>
+  </ol>
+  <div class="bill" id="bill" hidden>
+    <div class="bh"><h3 id="billh"></h3><p id="billt"></p></div>
+    <ol id="lines" tabindex="0" aria-label="Everything it did, in order"></ol>
+    <p class="bf" id="billf"></p>
+  </div>
+  <details class="bk"><summary><span id="bkn">The official pages it rereads</span></summary><div id="rows" class="rows"></div><p class="small">A filled dot means the last shift saw the number on its official page. Not in the book? Paste the company’s web address and we read its own site on the spot.</p></details>
+</section>
+
+<section id="helplines" aria-labelledby="hlh">
+  <div class="wrap two">
+    <div><h2 id="hlh">Sometimes nobody is lying. One digit is wrong.</h2>
+      <p class="body">Schools, hospitals and councils print crisis helplines once and rarely check them again. The same agent reads those too. It knows 39 helplines in five countries, and catches a swapped digit, a closed line or an old number.</p>
+      <div class="under" id="under"></div></div>
+    <div class="idcard" id="card" role="group" aria-label="Back of a made-up student ID card"></div>
+  </div>
+</section>
+
+<section id="happened" aria-labelledby="hph">
+  <div class="wrap">
+    <h2 id="hph">Calls that went wrong.</h2>
+    <div class="fly" id="fly" role="group" aria-label="A call to the right number lands. A call to a wrong one turns back.">
+      <div class="sky"><svg aria-hidden="true" preserveAspectRatio="none"><path pathLength="1"/></svg><canvas width="640" height="520" aria-hidden="true"></canvas>
+        <div class="plate"><p>You call</p><div class="n">(803) 555-0142</div></div></div>
+      <div class="fctl"><button type="button">Call the planted number</button><button type="button">Call the real one</button><p class="fsay" role="status">Skylark Airways is made up. What happens on calls like this isn’t.</p></div>
     </div>
-  </section>
-
-  <section class="happened" id="happened">
-    <div class="wrap">
-      <h2>Calls that went wrong</h2>
-      <ol id="cases"></ol>
-      <div class="law">
-        <p>And more crisis numbers are being printed. Since 1 July 2026, public schools in California that issue ID cards to grades 7 to 12 have to print one on each new card. By June 2026, 25 US states required colleges to do the same.</p>
-        <p class="srcs"><a href="https://www.cde.ca.gov/ls/mh/ab727letter.asp">California Department of Education</a><a href="https://www.datocms-assets.com/12810/1783949766-afsp-colleges-universities-issue-brief_june-2026.pdf">American Foundation for Suicide Prevention</a></p>
-      </div>
-      <div class="ten">
-        <p class="big">6 of 10</p>
-        <p>We searched for the customer service number of ten big companies on 1 January 2027, with the same words each time. For six of them, a fake support file on somebody else’s website was in the first results.</p>
-      </div>
-      <div class="ten">
-        <p class="big">4 of 10</p>
-        <p>We read ten university help pages the same day, in the order a search gave them. Four had a helpline that was wrong or closed. Ten is a small test both times. It shows the problem is real, not how common it is.</p>
-      </div>
+    <ol id="cases"></ol>
+    <div class="tens">
+      <div><p class="big">6 of 10</p><p>We searched for the customer service number of ten big companies on 1 January 2027, with the same words each time. For six of them, a fake support file on somebody else’s website was in the first results.</p></div>
+      <div><p class="big">4 of 10</p><p>We read ten university help pages the same day, in the order a search gave them. Four had a helpline that was wrong or closed. Ten is a small test both times. It shows the problem is real, not how common it is.</p></div>
     </div>
-  </section>
+    <p class="law">More crisis numbers are being printed, too. Since 1 July 2026, public schools in California that issue ID cards to grades 7 to 12 have to print one on each new card. By June 2026, 25 US states required colleges to do the same. <span class="srcs"><a href="https://www.cde.ca.gov/ls/mh/ab727letter.asp">California Department of Education</a><a href="https://www.datocms-assets.com/12810/1783949766-afsp-colleges-universities-issue-brief_june-2026.pdf">American Foundation for Suicide Prevention</a></span></p>
+  </div>
+</section>
 
-  <section class="book" id="book">
-    <div class="wrap">
-      <div class="bookhead">
-        <div>
-          <h2>The night shift</h2>
-          <p>A checker is only as good as the numbers it trusts. So every night this computer wakes up, opens the official page behind each number in its book, and confirms the number is still printed there. Then it goes back to sleep.</p>
-        </div>
-        <div class="run"><button class="btn ghost" id="run" type="button">Run the night shift now</button><p id="nightmsg" role="status"></p></div>
-      </div>
-      <div id="rows" class="rows"></div>
-      <p class="foot">A green dot means the last night shift saw the number on its official page. Not in the book? Paste the company’s web address and we read its own site on the spot.</p>
-    </div>
-  </section>
-
-  <section class="judges" id="judges">
-    <div class="wrap">
-      <h2>For judges: three calls, 60 seconds</h2>
-      <ol class="steps">
-        <li><b>Catch a planted file.</b> <button class="link" id="planted" type="button">Read a made-up copy of one</button>. The digits are in a fancy font so that filters miss them. It’s caught anyway, because that number already said it was two other companies.</li>
-        <li><b>Check a real number.</b> <button class="link" id="realone" type="button">Try 1-800-221-1212 for Delta</button>, then change any digit and try again.</li>
-        <li><b>Check a school page.</b> <button class="link" id="demo" type="button">Read the made-up school’s help page</button>. It has three planted mistakes. See if it finds those three and leaves the good numbers alone.</li>
-      </ol>
-      <div class="why">
-        <h3>Why this needs a Sprite</h3>
-        <ul>
-          <li><b>It remembers.</b> Each page it reads adds to what it knows about a number. That memory, on its own disk, is how one number gets caught being twelve companies.</li>
-          <li><b>It opens strangers’ files.</b> Planted PDFs are read inside a computer that holds nothing else and can be rolled back.</li>
-          <li><b>It sleeps.</b> It works for a few minutes a night, and wakes when someone checks a number.</li>
-          <li><b>It acts.</b> Through the GitHub connector it opens an issue with the exact fix for a page it watches, and closes it once the page is right.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+<section id="ysp" aria-labelledby="whyh">
+  <div class="wrap why4">
+    <h3 id="whyh">Why this has to live on a Sprite</h3>
+    <dl>
+      <div><dt>It remembers</dt><dd>Each page it reads adds to what it knows about a number. That memory, on its own disk, is how one number gets caught being twelve companies.</dd></div>
+      <div><dt>It opens strangers’ files</dt><dd>Planted PDFs are read inside a computer that holds nothing else and can be rolled back.</dd></div>
+      <div><dt>It sleeps</dt><dd>It works for a few minutes a shift, and wakes when someone checks a number.</dd></div>
+      <div><dt>It acts</dt><dd>Through the GitHub connector it opens an issue with the exact fix for a page it watches, and closes it once the page is right.</dd></div>
+    </dl>
+  </div>
+</section>
+<canvas id="cb" aria-hidden="true"></canvas>
 </main>
 <footer>
   <div class="wrap">

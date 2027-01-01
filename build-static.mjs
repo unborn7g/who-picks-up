@@ -30,11 +30,20 @@ globalThis.WPU_STATIC = { cases: ${r('public/cases.json', 'utf8')}, book: ${JSON
     }
     throw new Error(${JSON.stringify(live ? 'This copy stays up all the time, but it can’t open links or files. Use the live one for that: ' + live.replace('https://', '') : 'This preview can’t open links or files yet. Try a number, some text, or the made-up school page below.')});
   } };`;
-const font = r('public/fonts/radio-canada-big-latin-wght-normal.woff2').toString('base64');
-const css = r('public/style.css', 'utf8').replace('/fonts/radio-canada-big-latin-wght-normal.woff2', `data:font/woff2;base64,${font}`);
-const safe = s => s.replace(/<\/script/gi, '<\\/script');
+// PAGES=1 keeps the pictures beside the page (GitHub Pages); otherwise everything goes into one file.
+import { readdirSync, cpSync } from 'node:fs';
+const one = !process.env.PAGES, safe = s => s.replace(/<\/script/gi, '<\\/script');
+const b64 = (f, t) => `data:${t};base64,${r(f).toString('base64')}`, webp = f => one ? b64('public/phone/' + f, 'image/webp') : 'phone/' + f;
+const css = r('public/style.css', 'utf8').replace('/fonts/bricolage.woff2', () => one ? b64('public/fonts/bricolage.woff2', 'font/woff2') : 'fonts/bricolage.woff2').replace('/phone/jack.webp', () => webp('jack.webp'));
+const files = readdirSync('public/phone').sort(), set = k => files.filter(f => new RegExp(`^${k}\\d\\d\\.webp$`).test(f)).map(webp);
+const pics = `globalThis.WPU_PHONE = k => (${JSON.stringify(Object.fromEntries(['r', 'g', 'm', 'c'].map(k => [k, set(k)])))})[k]; globalThis.WPU_PLANE = ${JSON.stringify(set('a'))}; globalThis.WPU_JACK = ${JSON.stringify(webp('jack.webp'))};`;
+const phone = wrap('public/phone.js', 'dial, answer, hangUp, relay, pick, calm');
+const plane = wrap('public/plane.js', 'flight');
 const html = r('public/index.html', 'utf8')
   .replace(/<link rel="preload".*\n/, '').replace('<link rel="stylesheet" href="/style.css">', () => `<style>${css}</style>`)
-  .replace('href="/icon.svg"', () => `href="data:image/svg+xml,${encodeURIComponent(r('public/icon.svg', 'utf8'))}"`).replace(/href="\/#/g, 'href="#').replace('href="/"', 'href="#main"')
-  .replace('<script type="module" src="/app.js"></script>', () => `<script>(async () => {${safe(js + stat + '\n' + strip(r('public/app.js', 'utf8')))}\n})();</script>`);
-mkdirSync('docs', { recursive: true }); writeFileSync('docs/index.html', html); console.log(html.length);
+  .replace('/phone/shadow.webp', () => webp('shadow.webp'))
+  .replace('href="/icon.svg"', () => `href="data:image/svg+xml,${encodeURIComponent(r('public/icon.svg', 'utf8'))}"`).replace('href="/"', 'href="#main"')
+  .replace('<script type="module" src="/app.js"></script>', () => `<script>(async () => {${safe(pics + '\n' + js + stat + '\n' + phone + '\n' + plane + '\n' + strip(r('public/app.js', 'utf8')))}\n})();</script>`);
+const out = process.env.OUT || 'docs/index.html';
+mkdirSync('docs', { recursive: true }); writeFileSync(out, html); console.log(out, html.length);
+if (!one) { cpSync('public/phone', 'docs/phone', { recursive: true }); cpSync('public/fonts', 'docs/fonts', { recursive: true }); }

@@ -24,6 +24,7 @@ export function book() {
   const night = load('night.json', { pages: {} });
   for (const h of [...b.helplines, ...b.companies]) { const s = night.pages[h.id]; if (s) { h.proof = s; if (s.ok) h.seen = s.at.slice(0, 10); } }
   b.night = night.at ? { at: night.at, ok: night.ok, total: night.total, runs: night.runs } : null;
+  b.shift = load('shift.json', null);
   return b;
 }
 export const keepReports = max => { const r = list('reports'); if (r.length > max) for (const f of r.slice(0, r.length - max)) remove('reports/' + f); };
